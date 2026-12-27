@@ -1,0 +1,16 @@
+{
+  "id": "color",
+  "base": "string",
+  "label": "mu.vtype.color",
+  "icon": "palette",
+  "port": "color",
+  "portAccepts": [
+    "color",
+    "text"
+  ],
+  "defaultControl": "colorcard",
+  "preview": {
+    "control": "colorview",
+    "edit": "colorcard"
+  }
+}

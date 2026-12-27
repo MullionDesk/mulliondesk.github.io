@@ -1,0 +1,17 @@
+{
+  "name": "preload",
+  "version": "1.2.0",
+  "role": "base",
+  "deps": [],
+  "api": [
+    "preloadedSettings",
+    "preloadedLanguages",
+    "preloadedTranslations",
+    "preloadedBackend",
+    "preloadedData",
+    "preloadedProblemRestart"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

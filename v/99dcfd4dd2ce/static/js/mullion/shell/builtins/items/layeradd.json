@@ -1,0 +1,25 @@
+{
+  "id": "layeradd",
+  "label": "mu.item.layeradd",
+  "icon": "layers",
+  "permissions": [
+    "store:read",
+    "grant:write",
+    "window:write",
+    "plugins:read"
+  ],
+  "presets": false,
+  "defaultPreset": "layeradd/default.json",
+  "properties": {
+    "search": {
+      "type": "string",
+      "label": "mu.prop.search",
+      "control": "searchbox"
+    },
+    "groups": {
+      "type": "data",
+      "label": "mu.prop.groups"
+    }
+  },
+  "screen": "core.layeradd"
+}

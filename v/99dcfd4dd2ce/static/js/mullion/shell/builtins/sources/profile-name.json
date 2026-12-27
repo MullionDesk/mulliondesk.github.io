@@ -1,0 +1,7 @@
+{
+  "id": "core.profile.name",
+  "label": "mu.profile.current",
+  "type": "string",
+  "permissions": ["app:control"],
+  "script": "core.profile.name"
+}

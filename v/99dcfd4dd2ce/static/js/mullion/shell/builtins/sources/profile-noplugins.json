@@ -1,0 +1,7 @@
+{
+  "id": "core.profile.noPlugins",
+  "label": "mu.home.getPlugins",
+  "type": "boolean",
+  "permissions": ["app:control"],
+  "script": "core.profile.noPlugins"
+}

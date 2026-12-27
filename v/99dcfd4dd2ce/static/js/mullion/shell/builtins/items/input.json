@@ -1,0 +1,202 @@
+{
+  "id": "input",
+  "label": "mu.item.input",
+  "icon": "input-cursor-text",
+  "permissions": [
+    "store:write"
+  ],
+  "defaultPreset": "input/default.json",
+  "properties": {
+    "text": {
+      "type": "string",
+      "label": "mu.prop.input.text",
+      "placeholder": "mu.placeholder.text"
+    },
+    "note": {
+      "type": "string",
+      "label": "mu.prop.input.note",
+      "placeholder": "mu.placeholder.note"
+    },
+    "count": {
+      "type": "number",
+      "label": "mu.prop.input.count",
+      "min": 0,
+      "max": 99,
+      "step": 1
+    },
+    "ratio": {
+      "type": "number",
+      "label": "mu.prop.input.ratio",
+      "control": "slider",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "share": {
+      "type": "percent",
+      "label": "mu.prop.input.share"
+    },
+    "position": {
+      "type": "vector",
+      "label": "mu.prop.input.position",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "step": 0.1
+    },
+    "enabled": {
+      "type": "boolean",
+      "label": "mu.prop.input.enabled"
+    },
+    "spot": {
+      "type": "vector",
+      "label": "mu.prop.input.spot",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "step": 0.1
+    },
+    "mode": {
+      "type": "enum",
+      "label": "mu.prop.input.mode",
+      "options": [
+        "alpha",
+        "beta",
+        "gamma"
+      ]
+    },
+    "tint": {
+      "type": "string",
+      "label": "mu.prop.input.tint",
+      "control": "swatch"
+    },
+    "slots": {
+      "type": "list",
+      "label": "mu.prop.input.slots",
+      "control": "rows",
+      "each": {
+        "type": "string"
+      }
+    },
+    "sketch": {
+      "type": "data",
+      "label": "mu.prop.input.sketch",
+      "control": "sketch"
+    }
+  },
+  "actions": {
+    "clear": {
+      "use": "set",
+      "with": {
+        "sketch": []
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "section",
+      "key": "own",
+      "options": {
+        "label": "mu.section.properties"
+      },
+      "layout": [
+        {
+          "control": "props",
+          "key": "editors",
+          "options": {
+            "entries": [
+              "text",
+              "count",
+              "ratio",
+              "share",
+              "position",
+              "enabled",
+              "mode",
+              "tint",
+              "slots"
+            ]
+          }
+        },
+        {
+          "control": "card",
+          "key": "note-card",
+          "options": {
+            "label": "mu.prop.input.note",
+            "port": {
+              "bind": "note"
+            }
+          },
+          "layout": [
+            {
+              "control": "textarea",
+              "key": "note",
+              "options": {
+                "value": {
+                  "bind": "note"
+                },
+                "rows": 2
+              }
+            }
+          ]
+        },
+        {
+          "control": "card",
+          "key": "spot-card",
+          "options": {
+            "label": "mu.prop.input.spot",
+            "port": {
+              "bind": "spot"
+            }
+          },
+          "layout": [
+            {
+              "control": "vector",
+              "key": "spot",
+              "options": {
+                "value": {
+                  "bind": "spot"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "sketch",
+      "options": {
+        "label": "mu.section.sketch"
+      },
+      "layout": [
+        {
+          "control": "sketch",
+          "key": "canvas",
+          "options": {
+            "value": {
+              "bind": "sketch"
+            }
+          }
+        },
+        {
+          "control": "buttonrow",
+          "key": "tools",
+          "options": {
+            "buttons": [
+              {
+                "key": "clear",
+                "verb": "clear",
+                "title": "mu.action.clearSketchTitle",
+                "action": "clear"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

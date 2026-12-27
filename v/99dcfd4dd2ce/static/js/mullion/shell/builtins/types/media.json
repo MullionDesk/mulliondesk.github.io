@@ -1,0 +1,22 @@
+{
+  "id": "media",
+  "label": "mu.vtype.media",
+  "icon": "person-video",
+  "storable": false,
+  "listed": false,
+  "port": "media",
+  "portAccepts": [
+    "media",
+    "image",
+    "video"
+  ],
+  "fields": {
+    "kind": {
+      "type": "string"
+    },
+    "media": {
+      "type": "data"
+    }
+  },
+  "defaultControl": "mediacard"
+}

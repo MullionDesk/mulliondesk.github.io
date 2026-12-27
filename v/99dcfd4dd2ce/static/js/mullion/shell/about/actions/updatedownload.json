@@ -1,0 +1,11 @@
+{
+  "id": "about.updateDownload",
+  "permissions": [
+    "about:read",
+    "update:install"
+  ],
+  "params": {},
+  "results": {},
+  "concurrency": "ignore",
+  "cancellable": true
+}

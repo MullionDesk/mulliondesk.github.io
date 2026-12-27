@@ -1,0 +1,6 @@
+{
+  "id": "core.runs.cancel",
+  "permissions": ["tasks:read", "tasks:write"],
+  "params": { "id": { "type": "string" } },
+  "results": {}
+}

@@ -1,0 +1,58 @@
+{
+  "id": "manager.fromzip",
+  "label": "manager.fromzip.title",
+  "icon": "plug",
+  "standalone": true,
+  "permissions": [
+    "plugins:install",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "path": {
+      "type": "filepath",
+      "label": "manager.fromzip.path"
+    }
+  },
+  "actions": {
+    "go": {
+      "use": "manager.fromzip",
+      "inputs": {
+        "path": "path"
+      },
+      "outputs": {
+        "path": "path"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "form",
+      "options": {
+        "label": "manager.fromzip.title"
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "go",
+            "verb": "load",
+            "title": "manager.fromzip.go",
+            "action": "go"
+          }
+        ],
+        "body": [
+          {
+            "control": "props",
+            "key": "fields",
+            "options": {
+              "entries": [
+                "path"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "manager.folder",
+  "permissions": [
+    "profiles:manage"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

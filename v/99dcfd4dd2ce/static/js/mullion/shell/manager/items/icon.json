@@ -1,0 +1,134 @@
+{
+  "id": "manager.icon",
+  "label": "manager.icon",
+  "icon": "image",
+  "permissions": [
+    "profiles:manage",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "profile": {
+      "type": "string",
+      "label": "manager.profile"
+    }
+  },
+  "derived": {
+    "icon": {
+      "type": "icon",
+      "label": "manager.icon",
+      "from": {
+        "script": "manager.icon"
+      },
+      "writable": true
+    },
+    "color": {
+      "type": "enum",
+      "label": "manager.iconColor",
+      "control": "swatches",
+      "options": [
+        {
+          "value": "#0f8f7f",
+          "label": "mu.tint.teal"
+        },
+        {
+          "value": "#2b8a3e",
+          "label": "mu.tint.green"
+        },
+        {
+          "value": "#2f6fdb",
+          "label": "mu.tint.blue"
+        },
+        {
+          "value": "#7048c6",
+          "label": "mu.tint.purple"
+        },
+        {
+          "value": "#c2255c",
+          "label": "mu.tint.pink"
+        },
+        {
+          "value": "#c92a2a",
+          "label": "mu.tint.red"
+        },
+        {
+          "value": "#d9480f",
+          "label": "mu.tint.orange"
+        }
+      ],
+      "from": {
+        "script": "manager.iconColor"
+      },
+      "writable": true
+    },
+    "has": {
+      "type": "boolean",
+      "label": "manager.icon",
+      "from": {
+        "script": "manager.hasIcon"
+      }
+    },
+    "name": {
+      "type": "string",
+      "label": "manager.profile",
+      "from": {
+        "script": "manager.iconOf"
+      }
+    }
+  },
+  "actions": {
+    "none": {
+      "use": "manager.noicon",
+      "inputs": {
+        "id": "profile"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "profile-icon",
+      "options": {
+        "label": {
+          "bind": "name"
+        }
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "none",
+            "verb": "release",
+            "title": "manager.noIconTitle",
+            "action": "none",
+            "visible": {
+              "bind": "has"
+            }
+          }
+        ],
+        "body": [
+          {
+            "control": "props",
+            "key": "icon",
+            "options": {
+              "entries": [
+                "icon"
+              ]
+            }
+          },
+          {
+            "control": "props",
+            "key": "color",
+            "options": {
+              "entries": [
+                "color"
+              ]
+            },
+            "visible": {
+              "bind": "has"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

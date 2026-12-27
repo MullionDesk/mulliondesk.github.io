@@ -1,0 +1,15 @@
+{
+  "id": "presetcreate",
+  "label": "mu.item.presetcreate",
+  "icon": "plus",
+  "standalone": true,
+  "permissions": ["store:read", "store:write", "grant:write", "window:write"],
+  "presets": false,
+  "properties": {
+    "type": { "type": "string", "label": "mu.field.type" },
+    "displayKind": { "type": "string", "label": "mu.field.type" },
+    "name": { "type": "string", "label": "mu.prop.presetName" },
+    "from": { "type": "string", "label": "mu.prop.presetFrom" }
+  },
+  "screen": "core.presetcreate"
+}

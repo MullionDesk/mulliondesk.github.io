@@ -1,0 +1,32 @@
+{
+  "name": "server",
+  "version": "1.6.0",
+  "role": "base",
+  "deps": [
+    "preload"
+  ],
+  "api": [
+    "serverGrants",
+    "fetchJSON",
+    "fetch",
+    "qs",
+    "relay",
+    "startTask",
+    "runTask",
+    "resumeRun",
+    "endRun",
+    "settings",
+    "backend",
+    "hasService",
+    "CONTRACT",
+    "takePage"
+  ],
+  "events": [
+    "change"
+  ],
+  "slots": [
+    "problem",
+    "otherData"
+  ],
+  "fills": []
+}

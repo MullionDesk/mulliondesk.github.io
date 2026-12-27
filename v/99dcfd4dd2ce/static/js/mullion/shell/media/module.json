@@ -1,0 +1,19 @@
+{
+  "name": "media",
+  "version": "2.2.0",
+  "role": "base",
+  "deps": [
+    "server"
+  ],
+  "api": [
+    "mediaOfName",
+    "locate",
+    "isPassingPicture",
+    "isMadeAddress",
+    "isResultAddress",
+    "diskAddress"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

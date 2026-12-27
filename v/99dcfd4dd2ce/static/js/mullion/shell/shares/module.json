@@ -1,0 +1,43 @@
+{
+  "name": "shares",
+  "version": "2.2.0",
+  "role": "data",
+  "deps": [
+    "carry",
+    "registry",
+    "layout",
+    "items",
+    "ports"
+  ],
+  "api": [
+    "canShare",
+    "setShareReach",
+    "placeShare",
+    "sharePort",
+    "unsharePort",
+    "releaseShareAt",
+    "dropSharesAmong",
+    "retargetShares",
+    "clearShares",
+    "allShares",
+    "sharedFrom",
+    "sharedInfo",
+    "portShare",
+    "underShare"
+  ],
+  "writes": [
+    "setShareReach",
+    "sharePort",
+    "unsharePort",
+    "placeShare",
+    "releaseShareAt",
+    "dropSharesAmong",
+    "retargetShares",
+    "clearShares"
+  ],
+  "events": [
+    "change"
+  ],
+  "slots": [],
+  "fills": []
+}

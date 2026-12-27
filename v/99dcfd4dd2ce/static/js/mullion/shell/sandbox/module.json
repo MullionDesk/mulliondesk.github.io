@@ -1,0 +1,19 @@
+{
+  "name": "sandbox",
+  "version": "1.2.0",
+  "role": "base",
+  "deps": [
+    "registry"
+  ],
+  "api": [
+    "createSandbox",
+    "lazySandbox",
+    "sandboxMemory",
+    "sandboxVersion"
+  ],
+  "events": [],
+  "slots": [
+    "frame"
+  ],
+  "fills": []
+}

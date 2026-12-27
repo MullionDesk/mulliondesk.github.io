@@ -1,0 +1,17 @@
+{
+  "id": "core.run",
+  "label": "mu.runs.vtype.historyentry",
+  "icon": "clock-history",
+  "listed": false,
+  "presetNew": false,
+  "sample": {
+    "default": {
+      "app": "",
+      "at": ""
+    }
+  },
+  "defaultControl": "summary",
+  "groups": {
+    "label": "mu.runs.field.app"
+  }
+}

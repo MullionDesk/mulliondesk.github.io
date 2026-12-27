@@ -1,0 +1,6 @@
+{
+  "id": "runs:history",
+  "functions": {
+    "keep": { "params": { "entry": { "type": "data" } }, "result": { "type": "data" } }
+  }
+}

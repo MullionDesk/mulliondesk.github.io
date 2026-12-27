@@ -1,0 +1,6 @@
+{
+  "id": "core.runs.enable",
+  "permissions": ["app:write"],
+  "params": {},
+  "results": {}
+}

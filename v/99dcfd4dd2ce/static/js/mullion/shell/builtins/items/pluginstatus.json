@@ -1,0 +1,365 @@
+{
+  "id": "pluginstatus",
+  "label": "mu.item.pluginstatus",
+  "icon": "plug",
+  "standalone": true,
+  "permissions": [
+    "plugins:read",
+    "plugins:write",
+    "window:write",
+    "launcher:open"
+  ],
+  "properties": {
+    "plugins": {
+      "type": "list",
+      "source": "core.plugins",
+      "each": {
+        "type": "core.plugin"
+      },
+      "label": "mu.section.plugins",
+      "readonly": true
+    },
+    "hasManager": {
+      "type": "boolean",
+      "source": "core.profile.hasManager",
+      "label": "mu.profile.manager",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "manager": {
+      "use": "core.profile.manager"
+    },
+    "notice": {
+      "use": "core.screen",
+      "with": {
+        "type": "pluginnotice",
+        "prop": "notice"
+      },
+      "inputs": {
+        "value": {
+          "payload": "notice"
+        }
+      }
+    },
+    "switch": {
+      "use": "core.plugins.switch",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "name": {
+          "payload": "name"
+        },
+        "enabled": {
+          "payload": "enabled"
+        }
+      }
+    },
+    "nodes": {
+      "use": "core.plugins.nodes",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "grant": {
+      "use": "core.plugins.grant",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "name": {
+          "payload": "name"
+        },
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "grantAll": {
+      "use": "core.plugins.grant",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "name": {
+          "payload": "name"
+        },
+        "value": {
+          "payload": "allPermissions"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "list",
+      "key": "plugins",
+      "options": {
+        "label": "mu.section.plugins",
+        "icon": "plug",
+        "count": true,
+        "of": {
+          "bind": "plugins"
+        },
+        "search": [
+          "id",
+          "name",
+          "about"
+        ]
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "manager",
+            "verb": "openManager",
+            "title": "mu.plugin.managerTitle",
+            "action": "manager",
+            "visible": {
+              "bind": "hasManager"
+            }
+          }
+        ]
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "plugin",
+          "each": {
+            "bind": "plugins"
+          },
+          "as": "plugin",
+          "options": {
+            "label": {
+              "bind": "plugin.title"
+            },
+            "icon": {
+              "bind": "plugin.icon"
+            }
+          },
+          "slots": {
+            "lead": [
+              {
+                "key": "switch",
+                "verb": {
+                  "bind": "plugin.switchVerb"
+                },
+                "title": {
+                  "bind": "plugin.switchTitle"
+                },
+                "action": "switch",
+                "visible": {
+                  "bind": "plugin.switchable"
+                }
+              }
+            ],
+            "body": [
+              {
+                "control": "prose",
+                "key": "about",
+                "options": {
+                  "text": {
+                    "bind": "plugin.about"
+                  }
+                },
+                "visible": {
+                  "bind": "plugin.hasAbout"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "status",
+                "options": {
+                  "value": {
+                    "bind": "plugin.status"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "error",
+                "options": {
+                  "value": {
+                    "bind": "plugin.error"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasError"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "changed",
+                "options": {
+                  "value": {
+                    "bind": "plugin.changed"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasChanged"
+                }
+              },
+              {
+                "control": "badgelist",
+                "key": "permissions",
+                "options": {
+                  "badges": {
+                    "bind": "plugin.grantItems"
+                  },
+                  "press": "grant"
+                },
+                "row": {
+                  "label": "mu.field.permissions"
+                },
+                "visible": {
+                  "bind": "plugin.hasPermissions"
+                }
+              },
+              {
+                "control": "rowbutton",
+                "key": "all",
+                "options": {
+                  "label": "mu.plugin.all",
+                  "button": {
+                    "key": "all",
+                    "verb": "enable",
+                    "title": "mu.plugin.allHint",
+                    "action": "grantAll"
+                  }
+                },
+                "visible": {
+                  "bind": "plugin.someOff"
+                }
+              },
+              {
+                "control": "badgelist",
+                "key": "nodes",
+                "options": {
+                  "badges": {
+                    "bind": "plugin.nodeItems"
+                  },
+                  "press": "nodes"
+                },
+                "row": {
+                  "label": "mu.field.nodes"
+                },
+                "visible": {
+                  "bind": "plugin.hasNodes"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "requires",
+                "options": {
+                  "value": {
+                    "bind": "plugin.requires"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasRequires"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "requiredBy",
+                "options": {
+                  "value": {
+                    "bind": "plugin.requiredBy"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasRequiredBy"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "libraries",
+                "options": {
+                  "value": {
+                    "bind": "plugin.libraries"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasLibraries"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "kind",
+                "options": {
+                  "value": {
+                    "bind": "plugin.kind"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "repository",
+                "options": {
+                  "value": {
+                    "bind": "plugin.repository"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasRepository"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "license",
+                "options": {
+                  "value": {
+                    "bind": "plugin.license"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "plugin.hasLicense"
+                }
+              },
+              {
+                "control": "rowbutton",
+                "key": "notice",
+                "options": {
+                  "label": "mu.item.pluginnotice",
+                  "button": {
+                    "key": "notice",
+                    "verb": "show",
+                    "title": "mu.plugin.noticeTitle",
+                    "action": "notice"
+                  }
+                },
+                "visible": {
+                  "bind": "plugin.hasNotice"
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "id",
+                "options": {
+                  "value": {
+                    "bind": "plugin.id"
+                  }
+                },
+                "row": true
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

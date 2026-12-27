@@ -1,0 +1,15 @@
+{
+  "id": "about.puzzle",
+  "writes": false,
+  "label": "about.control.puzzle",
+  "extends": "canvas",
+  "script": true,
+  "standalone": true,
+  "why": "A puzzle drawn on the shell's canvas: panes and dividers that are dragged into the arrangement of a sample.",
+  "params": {
+    "grow": {
+      "type": "boolean"
+    }
+  },
+  "sampleParams": {}
+}

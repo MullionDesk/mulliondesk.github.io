@@ -1,0 +1,42 @@
+{
+  "id": "bays",
+  "name": "Bays",
+  "version": "3.0.0",
+  "description": "The Sash List: chooses, orders, adds and removes the sashes of a bay. The bays themselves are the shell's (a new one comes from the Bay app, its settings are in the app settings); this app only sets them, through bays:read / bays:write.",
+  "api": "1.1",
+  "translations": "i18n.json",
+  "types": [
+    "sash.json"
+  ],
+  "actions": [
+    "addSash.json",
+    "removeSash.json",
+    "jump.json"
+  ],
+  "items": [
+    "sashlist.json"
+  ],
+  "apps": [
+    "sashlist.json"
+  ],
+  "scripts": [
+    "bays.js"
+  ],
+  "permissions": [
+    "bays:read",
+    "bays:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "bays.sashlist"
+    ],
+    "valueTypes": [
+      "bays.sash"
+    ],
+    "actions": [
+      "bays.addSash",
+      "bays.removeSash",
+      "bays.jump"
+    ]
+  }
+}

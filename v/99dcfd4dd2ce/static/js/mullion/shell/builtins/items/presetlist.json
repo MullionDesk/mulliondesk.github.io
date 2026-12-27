@@ -1,0 +1,167 @@
+{
+  "id": "presetlist",
+  "label": "mu.item.presetlist",
+  "icon": "preset",
+  "standalone": true,
+  "permissions": [
+    "props:read",
+    "store:read",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "picked": {
+      "label": "mu.prop.presetPicked",
+      "type": "string"
+    }
+  },
+  "derived": {
+    "results": {
+      "label": "mu.item.presetlist",
+      "type": "list",
+      "each": {
+        "type": "core.presetentry"
+      },
+      "view": {
+        "list": "presets",
+        "size": 100
+      },
+      "from": {
+        "script": "core.presetlist.results"
+      }
+    },
+    "hasPicked": {
+      "label": "mu.prop.presetPicked",
+      "type": "boolean",
+      "from": {
+        "script": "core.presetlist.hasPicked"
+      }
+    },
+    "pickedName": {
+      "label": "mu.prop.presetName",
+      "type": "string",
+      "from": {
+        "script": "core.presetlist.pickedName"
+      }
+    },
+    "pickedValue": {
+      "label": "mu.field.value",
+      "type": "portvalue",
+      "from": {
+        "script": "core.presetlist.pickedValue"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "list",
+      "key": "presets",
+      "options": {
+        "label": "mu.item.presetlist",
+        "count": true,
+        "of": {
+          "bind": "results"
+        },
+        "search": true,
+        "display": true,
+        "filters": [
+          {
+            "field": "type",
+            "label": "mu.field.type",
+            "icon": "diagram-3"
+          },
+          {
+            "field": "tag",
+            "label": "mu.prop.presetTags",
+            "icon": "tag"
+          }
+        ]
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "edit",
+            "verb": "edit",
+            "title": "mu.action.editPreset",
+            "action": "edit",
+            "visible": {
+              "bind": "hasPicked"
+            }
+          },
+          {
+            "key": "create",
+            "verb": "create",
+            "title": "mu.action.presetNewTitle",
+            "action": "create"
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "card",
+              "key": "picked",
+              "visible": {
+                "bind": "hasPicked"
+              },
+              "options": {
+                "side": true,
+                "port": {
+                  "bind": "pickedValue"
+                },
+                "discard": "unpick"
+              },
+              "layout": [
+                {
+                  "control": "textbox",
+                  "key": "name",
+                  "options": {
+                    "value": {
+                      "bind": "pickedName"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "layout": [
+        {
+          "control": "picker",
+          "key": "list",
+          "options": {
+            "entries": {
+              "bind": "results"
+            },
+            "selected": {
+              "bind": "picked"
+            },
+            "value": {
+              "bind": "picked"
+            },
+            "bare": true,
+            "pictures": true,
+            "toggle": true
+          }
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "edit": {
+      "use": "core.presetlist.edit",
+      "inputs": {
+        "id": "picked"
+      }
+    },
+    "create": {
+      "use": "core.presetlist.create"
+    },
+    "unpick": {
+      "use": "set",
+      "with": {
+        "picked": ""
+      }
+    }
+  }
+}

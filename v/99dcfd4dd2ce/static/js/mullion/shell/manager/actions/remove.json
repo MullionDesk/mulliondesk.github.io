@@ -1,0 +1,15 @@
+{
+  "id": "manager.remove",
+  "permissions": [
+    "profiles:manage"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

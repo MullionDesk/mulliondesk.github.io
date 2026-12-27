@@ -1,0 +1,18 @@
+{
+  "id": "manager.lan",
+  "permissions": [
+    "profiles:manage"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    },
+    "value": {
+      "type": "boolean"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "services.program",
+  "label": "services.vtype.entry",
+  "icon": "plug",
+  "port": false,
+  "storable": false,
+  "fields": {
+    "id": { "type": "string" },
+    "label": { "type": "string" },
+    "icon": { "type": "string" },
+    "known": { "type": "boolean" },
+    "runVerb": { "type": "string" },
+    "runTitle": { "type": "string" },
+    "runDisabled": { "type": "boolean" }
+  },
+  "defaultControl": "summary",
+  "format": { "field": "label" }
+}

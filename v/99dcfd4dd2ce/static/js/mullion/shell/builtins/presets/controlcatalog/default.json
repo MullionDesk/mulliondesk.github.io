@@ -1,0 +1,24 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "controlcatalog",
+    "values": {
+      "sampleString": "hello",
+      "sampleNumber": 42,
+      "samplePercent": 0.25,
+      "sampleBoolean": true,
+      "sampleEnum": "alpha",
+      "sampleVector": [
+        1,
+        2,
+        3
+      ],
+      "sampleNamed": {
+        "name": "sample",
+        "kind": "text",
+        "value": "hello"
+      }
+    }
+  }
+}

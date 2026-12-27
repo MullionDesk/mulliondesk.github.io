@@ -1,0 +1,52 @@
+{
+  "id": "hotkeys",
+  "name": "Hotkeys",
+  "version": "2.0.0",
+  "description": "Lists and edits the keys bound to things on screen. The keys themselves are the shell's; this app only sets them, through hotkeys:read / hotkeys:write.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "types": [
+    "binding.json"
+  ],
+  "actions": [
+    "add.json",
+    "remove.json",
+    "key.json",
+    "pick.json"
+  ],
+  "items": [
+    "manager.json"
+  ],
+  "sources": [
+    "keys.json",
+    "rows.json"
+  ],
+  "apps": [
+    "manager.json"
+  ],
+  "scripts": [
+    "hotkeys.js"
+  ],
+  "permissions": [
+    "hotkeys:read",
+    "hotkeys:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "hotkeys.manager"
+    ],
+    "valueTypes": [
+      "hotkeys.hotkey"
+    ],
+    "actions": [
+      "hotkeys.add",
+      "hotkeys.remove",
+      "hotkeys.key",
+      "hotkeys.pick"
+    ],
+    "sources": [
+      "hotkeys.keys",
+      "hotkeys.rows"
+    ]
+  }
+}

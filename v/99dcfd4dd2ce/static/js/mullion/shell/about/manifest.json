@@ -1,0 +1,89 @@
+{
+  "id": "about",
+  "name": "About Mullion",
+  "version": "1.3.0",
+  "description": "What this Mullion is: its logo, its version and what it runs on, and the software it carries with their licenses.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "types": [
+    "software.json",
+    "update.json",
+    "dataset.json"
+  ],
+  "controls": [
+    "logo.json",
+    "puzzle.json"
+  ],
+  "actions": [
+    "copy.json",
+    "updatecheck.json",
+    "updatechanges.json",
+    "updatedownload.json",
+    "updaterestart.json"
+  ],
+  "sources": [
+    "version.json",
+    "commit.json",
+    "data.json",
+    "plugins.json",
+    "python.json",
+    "system.json",
+    "dataDir.json",
+    "software.json",
+    "hasManager.json"
+  ],
+  "items": [
+    "info.json",
+    "game.json"
+  ],
+  "apps": [
+    "info.json"
+  ],
+  "scripts": [
+    "about.js",
+    "update.js"
+  ],
+  "permissions": [
+    "about:read",
+    "clipboard:write",
+    "plugins:read",
+    "window:write",
+    "app:control",
+    "launcher:open",
+    "update:install"
+  ],
+  "provides": {
+    "itemTypes": [
+      "about.info",
+      "about.game"
+    ],
+    "valueTypes": [
+      "about.software",
+      "about.update",
+      "about.dataset"
+    ],
+    "controls": [
+      "about.logo",
+      "about.puzzle"
+    ],
+    "permissions": [],
+    "actions": [
+      "about.copy",
+      "about.updateCheck",
+      "about.updateChanges",
+      "about.updateDownload",
+      "about.updateRestart"
+    ],
+    "sources": [
+      "about.version",
+      "about.commit",
+      "about.data",
+      "about.plugins",
+      "about.python",
+      "about.system",
+      "about.dataDir",
+      "about.software",
+      "about.hasManager"
+    ]
+  }
+}

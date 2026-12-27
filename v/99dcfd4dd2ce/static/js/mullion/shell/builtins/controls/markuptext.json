@@ -1,0 +1,17 @@
+{
+  "id": "markuptext",
+  "writes": true,
+  "label": "mu.control.markuptext",
+  "extends": "texteditor",
+  "script": true,
+  "why": "A text kept as markup: the text card with its decorations as marks (a handle that carries each, no tags), a new line as a line break, and tools that put a decoration round the selected range",
+  "params": {
+    "decorations": {
+      "type": "data",
+      "bind": "read"
+    },
+    "words": {
+      "type": "string"
+    }
+  }
+}

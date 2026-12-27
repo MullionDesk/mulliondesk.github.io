@@ -1,0 +1,37 @@
+{
+  "id": "manager.create",
+  "label": "manager.new",
+  "icon": "person-plus",
+  "standalone": true,
+  "permissions": [
+    "profiles:manage",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "newName": { "type": "string", "label": "manager.name" },
+    "newDir": { "type": "filepath", "label": "manager.folder", "placeholder": "manager.folderPlaceholder" }
+  },
+  "actions": {
+    "create": {
+      "use": "manager.create",
+      "inputs": { "name": "newName", "dir": "newDir" },
+      "outputs": { "name": "newName", "dir": "newDir" }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "profile-new",
+      "options": { "label": "manager.new" },
+      "slots": {
+        "lead": [
+          { "key": "create", "verb": "create", "title": "manager.createTitle", "action": "create" }
+        ],
+        "body": [
+          { "control": "props", "key": "fields", "options": { "entries": ["newName", "newDir"] } }
+        ]
+      }
+    }
+  ]
+}

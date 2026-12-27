@@ -1,0 +1,15 @@
+{
+  "id": "changes",
+  "writes": false,
+  "label": "mu.control.changes",
+  "script": true,
+  "why": "What was changed, read as a list of differences: from the value's `changes` method, { title, rows: [{ id, label, before, after }] }. A row with both is a change (the words that differ marked in each, a long shared stretch cut to its ends), one with only `after` was added, one with only `before` removed.",
+  "needs": [
+    "changes"
+  ],
+  "params": {
+    "empty": {
+      "type": "string"
+    }
+  }
+}

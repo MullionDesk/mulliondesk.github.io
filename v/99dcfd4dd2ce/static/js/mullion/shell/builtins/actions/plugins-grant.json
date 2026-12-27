@@ -1,0 +1,22 @@
+{
+  "id": "core.plugins.grant",
+  "permissions": [
+    "plugins:read",
+    "plugins:write"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "data"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

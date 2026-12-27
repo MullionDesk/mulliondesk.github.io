@@ -1,0 +1,23 @@
+{
+  "id": "services.detail",
+  "label": "services.detail.item",
+  "icon": "plug",
+  "permissions": ["services:read", "services:write"],
+  "presets": false,
+  "properties": {
+    "service": { "type": "string" },
+    "host": { "type": "string" }
+  },
+  "derived": {
+    "entry": {
+      "type": "services.program",
+      "label": "services.detail.item",
+      "from": { "script": "services.program" }
+    }
+  },
+  "actions": {
+    "run": { "use": "services.toggle", "inputs": { "id": { "payload": "id" } } },
+    "check": { "use": "services.check", "with": { "id": "", "host": "" } }
+  },
+  "screen": "services.detail"
+}

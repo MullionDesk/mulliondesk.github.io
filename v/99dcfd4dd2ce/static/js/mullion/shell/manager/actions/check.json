@@ -1,0 +1,10 @@
+{
+  "id": "manager.check",
+  "permissions": [
+    "plugins:install"
+  ],
+  "params": {},
+  "results": {},
+  "requires": {},
+  "concurrency": "ignore"
+}

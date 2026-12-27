@@ -1,0 +1,10 @@
+{
+  "id": "about.updateChanges",
+  "permissions": [
+    "about:read",
+    "update:install"
+  ],
+  "params": {},
+  "results": {},
+  "concurrency": "ignore"
+}

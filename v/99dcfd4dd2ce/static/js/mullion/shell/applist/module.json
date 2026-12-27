@@ -1,0 +1,15 @@
+{
+  "name": "applist",
+  "version": "1.0.0",
+  "role": "extension",
+  "deps": [
+    "i18n",
+    "render"
+  ],
+  "api": [
+    "applistCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

@@ -1,0 +1,22 @@
+{
+  "name": "manager",
+  "version": "1.2.0",
+  "role": "extension",
+  "deps": [
+    "i18n",
+    "registry",
+    "apps",
+    "server"
+  ],
+  "api": [
+    "managerApp",
+    "managerCore",
+    "isLauncher",
+    "openProfiles"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": [
+    "apps.kept"
+  ]
+}

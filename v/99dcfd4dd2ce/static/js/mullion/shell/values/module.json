@@ -1,0 +1,34 @@
+{
+  "name": "values",
+  "version": "1.5.0",
+  "role": "data",
+  "deps": [
+    "registry"
+  ],
+  "api": [
+    "readValue",
+    "writeValue",
+    "defaultFor",
+    "formatValue",
+    "versionOf",
+    "upgradeValue",
+    "packValue",
+    "unpackValue",
+    "VALUE_ADAPTERS",
+    "adaptDescriptor",
+    "askedAnswers",
+    "signatureOf"
+  ],
+  "writes": [
+    "writeValue"
+  ],
+  "events": [
+    "changed"
+  ],
+  "slots": [],
+  "fills": [
+    "registry.write",
+    "registry.defaultOf",
+    "registry.format"
+  ]
+}

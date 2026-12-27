@@ -1,0 +1,56 @@
+{
+  "id": "table",
+  "writes": false,
+  "label": "mu.control.table",
+  "script": true,
+  "why": "Values set out by two headings: a row for each of `rows` ({ label, cells }), a column for each of `columns` (its heading). A cell is { image } (pressed, it opens large, the others turned to from it), { text }, or null where there is none. `rowsName` and `columnsName` say what the headings are of. Wider than its place, it is scrolled across with the rows' headings staying in sight.",
+  "standalone": true,
+  "params": {
+    "columns": {
+      "type": "data",
+      "bind": "read"
+    },
+    "rows": {
+      "type": "data",
+      "bind": "read"
+    },
+    "columnsName": {
+      "type": "string",
+      "bind": "read"
+    },
+    "rowsName": {
+      "type": "string",
+      "bind": "read"
+    }
+  },
+  "sampleParams": {
+    "columnsName": "Column",
+    "rowsName": "Row",
+    "columns": [
+      "1",
+      "2"
+    ],
+    "rows": [
+      {
+        "label": "A",
+        "cells": [
+          {
+            "text": "A1"
+          },
+          {
+            "text": "A2"
+          }
+        ]
+      },
+      {
+        "label": "B",
+        "cells": [
+          {
+            "text": "B1"
+          },
+          null
+        ]
+      }
+    ]
+  }
+}

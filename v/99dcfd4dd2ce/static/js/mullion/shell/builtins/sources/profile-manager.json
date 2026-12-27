@@ -1,0 +1,7 @@
+{
+  "id": "core.profile.hasManager",
+  "label": "mu.profile.manager",
+  "type": "boolean",
+  "permissions": ["launcher:open"],
+  "script": "core.profile.hasManager"
+}

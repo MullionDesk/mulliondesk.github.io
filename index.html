@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html data-backend="standalone" lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; blob:; worker-src &#x27;self&#x27; blob:; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27; data:; img-src &#x27;self&#x27; data: blob:; media-src &#x27;self&#x27; data: blob:; connect-src &#x27;self&#x27; data: blob:; frame-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;self&#x27;; form-action &#x27;self&#x27;" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mullion - arrange apps any way you like / アプリを自由に配置できるフリーソフト</title>
+<meta name="description" content="Free software that lets you arrange apps any way you like / アプリを自由に配置できるフリーソフト" />
+<link rel="canonical" href="https://mulliondesk.github.io/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mulliondesk.github.io/" />
+<meta property="og:title" content="Mullion - arrange apps any way you like / アプリを自由に配置できるフリーソフト" />
+<meta property="og:description" content="Free software that lets you arrange apps any way you like / アプリを自由に配置できるフリーソフト" />
+<link rel="icon" type="image/svg+xml" href="icons/mullion.svg" />
+<script src="v/99dcfd4dd2ce/static/js/theme-boot.js"></script>
+<script src="v/99dcfd4dd2ce/static/js/i18n.js"></script>
+<script src="v/99dcfd4dd2ce/static/js/problem.js"></script>
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/vendor/bootstrap-icons/bootstrap-icons.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/variables.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/base.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/components.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/mullion.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/textcard.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/problem.css" />
+<link rel="stylesheet" href="v/99dcfd4dd2ce/static/css/loading.css" />
+<style>
+/* The text of the page, in Mullion and before it (tools/page/plain.py puts this in index.html too). */
+.page-text { max-width: 720px; margin: 0 auto; padding: 8px 16px 40px; color: var(--fg); line-height: 1.75; overflow-wrap: anywhere; }
+.page-text h1, .page-text h2, .page-text p, .page-text ul, .page-text ol { margin: 0; }
+.page-text .page-head { display: flex; flex-direction: column; align-items: center; padding: 24px 0 8px; text-align: center; }
+.page-text h1 { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 2.4em; line-height: 1.2; }
+.page-text h1 img { width: 96px; height: 96px; }
+.page-text .page-head p { font-size: 1.1em; }
+.page-text .page-head .page-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 1.2em; }
+.page-text .page-head .page-buttons + p { color: var(--fg-muted); font-size: 0.9em; }
+.page-text h2 { margin-top: 1.6em; padding-bottom: 0.2em; border-bottom: 1px solid var(--border); font-size: 1.25em; line-height: 1.35; }
+.page-text p, .page-text ul, .page-text ol { margin-top: 0.8em; }
+.page-text ul, .page-text ol { padding-left: 1.5em; }
+.page-text li + li { margin-top: 0.3em; }
+.page-text code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--bg-inset); font-family: var(--font-mono); font-size: 0.9em; }
+.page-text a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.page-text a.page-button { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.5em 1.6em; border-radius: 999px; background: var(--accent); color: var(--accent-fg); font-weight: 600; text-decoration: none; }
+.page-text a.page-button:hover { filter: brightness(1.1); }
+/* The text of the page without Mullion: all there is without scripts or on a narrow screen (plain.js), gone once Mullion starts. How it is
+   set is the page's own document's (site/styles/page.css, put before this). */
+.page-plain { order: 1; width: 100%; box-sizing: border-box; }
+.page-plain :is(ol, li) { color: inherit; }
+.page-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); margin-top: 1em; text-align: center; }
+.page-start p { flex-basis: 100%; margin: 0; }
+html[data-page="ja"] .page-plain[lang="en"], html[data-page="en"] .page-plain[lang="ja"] { display: none; }
+/* The page scrolls as any page does, and what tells of the start is there only while Mullion starts. */
+html:not([data-starting]) .mu-problem-head, html:not([data-starting]) .mu-problem-section, html:not([data-starting]) .mu-loading .mu-titlebar { display: none; }
+html[data-starting] .page-plain { display: none; }
+html:not([data-page]) .page-start { display: none; }
+.mu-loading .mu-body { overflow: auto; }
+.page-plain { --accent: #917edd; }
+</style>
+<script>
+// Before Mullion: the text in the language of who reads it, and Mullion itself where the screen has room for its windows
+// (or where they press the button). Both languages are on the page, for who has no scripts.
+(function () {
+  var root = document.documentElement;
+  var started = false;
+  function show(language) {
+    root.dataset.page = language;
+    root.lang = language;
+    window.__MU_SETTINGS__.language = language;
+  }
+  function start() {
+    root.dataset.starting = "1";
+    if (started) return;
+    started = true;
+    ["v/99dcfd4dd2ce/static/js/mullion/boot.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/basic.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/propertyid.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/layoutpreview.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/sketch.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/buttonrow.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/fieldform.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/edgeform.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/outputtext.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/taggedrecord.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/wordpick.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/recordform.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/nodegrid.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/table.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/mediacard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/valuecard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/captionedimages.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/aidedtext.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/modecard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/blockfields.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/variabletext.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/markuptext.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/listof.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/numbercard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/recordcard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/popupchecklist.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/gallery.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/toolcards.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/grouppick.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/picker.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/log.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/changes.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/commandline.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/searchbox.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/textarea.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/rows.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/preset.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/vector.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/swatches.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/iconcard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/colorcard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/swatch.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/imagebox.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/imagestage.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/pathbox.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/items.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/presetlist.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/types.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/tiles.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/profile.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/notice.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/overlay.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/applinks.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/homeeditor.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/windowsettings.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/chooser.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/layeradd.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/layer.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/presetmaker.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/presetcreate.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/settings.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/controlcatalog.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/preview.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/livestatus.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/bubbles.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/named.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/variables.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/sizeframe.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/picturesize.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/runs.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/keeper.js", "v/99dcfd4dd2ce/static/js/mullion/shell/about/scripts/about.js", "v/99dcfd4dd2ce/static/js/mullion/shell/about/scripts/update.js", "v/99dcfd4dd2ce/static/js/mullion/shell/applist/scripts/scripts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/filemanager/scripts/scripts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/hotkeylist/scripts/hotkeys.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sashlist/scripts/bays.js", "v/99dcfd4dd2ce/static/js/mullion/shell/services/scripts/scripts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/tutorial/scripts/scripts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/modules.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/textruns.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/media.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/presetview.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/ratio.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/scripts/runtasks.js", "v/99dcfd4dd2ce/static/js/mullion/shell/about/scripts/game.js", "v/99dcfd4dd2ce/static/js/mullion/shell/about/scripts/logo.js", "v/99dcfd4dd2ce/static/js/mullion/shell/applist/scripts/screens.js", "v/99dcfd4dd2ce/static/js/mullion/shell/services/scripts/store.js", "v/99dcfd4dd2ce/static/js/mullion/shell/tutorial/scripts/lessons.js", "v/99dcfd4dd2ce/static/js/mullion/shell/bridge.js", "v/99dcfd4dd2ce/static/js/mullion/shell/env/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/preload/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/server/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/i18n/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/grants/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/media/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/history/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/library/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/values/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/registry/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/items/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/layout/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/carry/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/ports/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/shares/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/bays/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/files/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/operations/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/hotkeys/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sources/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/seams/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/mount/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/properties/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/clipboard/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sandbox/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/builtins/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/manager/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/about/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/filemanager/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/applist/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sashlist/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/hotkeylist/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/services/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/tutorial/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/plugins/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/permissions/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/boot/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/index.js", "v/99dcfd4dd2ce/static/js/mullion/shell/about/scripts/puzzle.js", "v/99dcfd4dd2ce/static/js/mullion/shell/env/env.js", "v/99dcfd4dd2ce/static/js/mullion/shell/preload/preload.js", "v/99dcfd4dd2ce/static/js/mullion/shell/server/server.js", "v/99dcfd4dd2ce/static/js/mullion/shell/server/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/server/page.js", "v/99dcfd4dd2ce/static/js/mullion/shell/i18n/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/i18n/i18n.js", "v/99dcfd4dd2ce/static/js/mullion/shell/grants/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/media/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/media/media.js", "v/99dcfd4dd2ce/static/js/mullion/shell/history/history.js", "v/99dcfd4dd2ce/static/js/mullion/shell/library/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/library/library.js", "v/99dcfd4dd2ce/static/js/mullion/shell/library/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/values/adapters.js", "v/99dcfd4dd2ce/static/js/mullion/shell/values/asked.js", "v/99dcfd4dd2ce/static/js/mullion/shell/values/values.js", "v/99dcfd4dd2ce/static/js/mullion/shell/registry/registry.js", "v/99dcfd4dd2ce/static/js/mullion/shell/items/store.js", "v/99dcfd4dd2ce/static/js/mullion/shell/items/actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/layout/tree.js", "v/99dcfd4dd2ce/static/js/mullion/shell/layout/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/layout/structure.js", "v/99dcfd4dd2ce/static/js/mullion/shell/carry/carry.js", "v/99dcfd4dd2ce/static/js/mullion/shell/ports/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/ports/links.js", "v/99dcfd4dd2ce/static/js/mullion/shell/shares/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/shares/shares.js", "v/99dcfd4dd2ce/static/js/mullion/shell/bays/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/bays/bays.js", "v/99dcfd4dd2ce/static/js/mullion/shell/bays/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/apps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/launch.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/links.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/home.js", "v/99dcfd4dd2ce/static/js/mullion/shell/apps/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/files/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/files/files.js", "v/99dcfd4dd2ce/static/js/mullion/shell/operations/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/operations/operations.js", "v/99dcfd4dd2ce/static/js/mullion/shell/operations/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/hotkeys/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/hotkeys/hotkeys.js", "v/99dcfd4dd2ce/static/js/mullion/shell/hotkeys/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sources/sources.js", "v/99dcfd4dd2ce/static/js/mullion/shell/seams/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/seams/seams.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/invalidation.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/content.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/breadcrumbs.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/frame-presentation.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/language.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/window-properties.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/selection.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/checks.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/media-presentation.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/frame-view.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/tree-facts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/bay-facts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/app-facts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/presentation/port-facts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/screen-actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/measured-seam.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/seam-rewrite.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/resize.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/directional-expand.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/placement.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/bay-actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/port-actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/model-actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/seam-line.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/picture-fetch.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/shell-hotkeys.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/link-offers.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/port-drag.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/receivers.js", "v/99dcfd4dd2ce/static/js/mullion/shell/interaction/window-actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/portdrag.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/view.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/overlay.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/perf.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/copyfallback.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/sandboxframe.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/pagesettings.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/problempage.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/chrome.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/nodekinds.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/descriptors.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/frames.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/pickers.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/items.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/parts.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/textfeatures.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/controls.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/pictures.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/look.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/eyedropper.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/markup.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/mediaplayer.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/tones.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/page.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/pageaccess.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/install.js", "v/99dcfd4dd2ce/static/js/mullion/shell/mount/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/mount/mount.js", "v/99dcfd4dd2ce/static/js/mullion/shell/properties/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/properties/properties.js", "v/99dcfd4dd2ce/static/js/mullion/shell/properties/listmove.js", "v/99dcfd4dd2ce/static/js/mullion/shell/clipboard/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/clipboard/clipboard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/clipboard/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sandbox/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sandbox/sandbox.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sandbox/lazy.js", "v/99dcfd4dd2ce/static/js/mullion/shell/manager/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/plugins/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/plugins/plugins.js", "v/99dcfd4dd2ce/static/js/mullion/shell/plugins/grants.js", "v/99dcfd4dd2ce/static/js/mullion/shell/permissions/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/permissions/permissions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/boot/deps.js", "v/99dcfd4dd2ce/static/js/mullion/shell/boot/boot.js", "v/99dcfd4dd2ce/static/js/mullion/shell/boot/startup.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/registry.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/build.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/action-registry.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/declared-hooks.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/compile-item.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/reads.js", "v/99dcfd4dd2ce/static/js/mullion/shell/server/standalone.js", "v/99dcfd4dd2ce/static/js/mullion/shell/items/action-runtime.js", "v/99dcfd4dd2ce/static/js/mullion/shell/items/control-actions.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/clickmode.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/textmarks.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/badgecard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/diagrams.js", "v/99dcfd4dd2ce/static/js/mullion/shell/render/documentbox.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sandbox/host.js", "v/99dcfd4dd2ce/static/js/mullion/shell/sandbox/prelude.js", "v/99dcfd4dd2ce/static/js/mullion/shell/plugins/sandboxguard.js", "v/99dcfd4dd2ce/static/js/mullion/shell/boot/tasks.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/compile-app.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/spec-type.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/compile-control.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/compile-type.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/screen-sandbox.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/derived-views.js", "v/99dcfd4dd2ce/static/js/mullion/shell/build/default-preset.js"].forEach(function (file) {
+      var link = document.createElement("link");
+      link.rel = "modulepreload";
+      link.href = file;
+      document.head.append(link);
+    });
+    var boot = document.createElement("script");
+    boot.type = "module";
+    boot.src = "v/99dcfd4dd2ce/static/js/mullion/boot.js";
+    document.body.append(boot);
+  }
+  window.muPage = { show: show, start: start };
+  show(window.__MU_SETTINGS__.language);
+  if (window.matchMedia("(min-width: 800px)").matches) {
+    root.dataset.starting = "1"; // (at once: the text is not to be seen for a moment first)
+    addEventListener("DOMContentLoaded", start);
+  }
+})();
+</script>
+</head>
+<body>
+<!-- What is shown while the shell starts, in the window the start-up problem page
+     uses (templates/problem.html). It is here, not drawn by a script, so that it is
+     on the screen as soon as the page is. The script below moves its bar; boot.js
+     reports how far the start has got (window.__muLoading). -->
+<div id="mu-loading" class="mu-loading" role="status" aria-live="polite">
+  <div class="app-shell">
+    <div class="app-content">
+      <div class="mu-stage">
+        <section class="mu-window is-focused" data-problem="loading">
+          <header class="mu-titlebar">
+            <span class="mu-drag-handle"><i class="bi bi-grip-vertical"></i></span>
+            <span class="mu-window-id">mullion</span>
+            <div class="mu-window-title">
+              <i class="bi bi-arrow-repeat mu-problem-icon mu-loading-icon"></i>
+              <span class="mu-problem-window-title" data-loading="window"></span>
+            </div>
+          </header>
+          <div class="mu-body">
+            <main class="mu-problem">
+<div class="page-plain page-text" lang="en"><header class="page-head"><h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHBhdGggZmlsbD0iIzkxN2VkZCIgZD0iTTI1IDBIMjZMNDggMTZMNzAgMEg3MVY3MEgyNXoiLz48cGF0aCBmaWxsPSIjN2JhY2Y3IiBkPSJNMCAxMmExMiAxMiAwIDAgMSAxMi0xMkgyNlY0MUgweiIvPjxwYXRoIGZpbGw9IiM1YjhlZGQiIGQ9Ik0wIDQwSDI2Vjk2SDEyYTEyIDEyIDAgMCAxLTEyLTEyeiIvPjxwYXRoIGZpbGw9IiNmODhmY2MiIGQ9Ik05NiAxMmExMiAxMiAwIDAgMC0xMi0xMkg3MFY0MUg5NnoiLz48cGF0aCBmaWxsPSIjZGU3MWIwIiBkPSJNOTYgNDBINzBWOTZIODRhMTIgMTIgMCAwIDAgMTItMTJ6Ii8+PC9zdmc+" alt="" width="96" height="96"> Mullion</h1><p>Free software that lets you arrange apps any way you like</p><p class="page-buttons"><a class="page-button" href="https://github.com/MullionDesk/mullion/releases/latest/download/Mullion-win64.zip" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 300 300" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M123 26L0 42L0 144L123 144zM0 259L123 276L123 156L0 156zM136 157L137 277L300 300L300 157zM300 0L137 23L137 144L300 144z"/></svg>Download for Windows</a></p></header><div class="page-start"><button type="button" class="btn" onclick="muPage.start()">Open the demo</button> <button type="button" class="btn" lang="ja" onclick="muPage.show('ja')">日本語</button><p>The demo works best on a PC.</p></div><h2>Install</h2><p>Extract the downloaded zip and run <code>Mullion.exe</code>.</p><p>If you see "Windows protected your PC", click <strong>More info</strong>, then <strong>Run anyway</strong>. This appears because Mullion is not code-signed. It may not run on PCs with Smart App Control turned on.</p><h2>Demo</h2><p>You can use Mullion right on this page.</p><ul><li>Press <strong>Start</strong> in the Tutorial to try the basics step by step.</li><li>Your notes and layout are saved in your browser.</li></ul><h2>Features</h2><ul><li>Split, resize and collapse windows. Your layout is saved automatically.</li><li>Copy values between windows, or link them so they stay in sync.</li><li>Add a variety of apps with plugins. Some plugins require other software, installed separately.</li></ul><h2>Uninstall</h2><p>Quit Mullion, then delete the extracted folder. To remove your settings and files too, delete <code>%LOCALAPPDATA%\Mullion</code>.</p><h2>License</h2><p>MIT License. The source code is on <a href="https://github.com/MullionDesk/mullion" target="_blank" rel="noopener noreferrer">GitHub</a>.</p><noscript><p>The demo requires JavaScript.</p></noscript></div>
+<div class="page-plain page-text" lang="ja"><header class="page-head"><h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHBhdGggZmlsbD0iIzkxN2VkZCIgZD0iTTI1IDBIMjZMNDggMTZMNzAgMEg3MVY3MEgyNXoiLz48cGF0aCBmaWxsPSIjN2JhY2Y3IiBkPSJNMCAxMmExMiAxMiAwIDAgMSAxMi0xMkgyNlY0MUgweiIvPjxwYXRoIGZpbGw9IiM1YjhlZGQiIGQ9Ik0wIDQwSDI2Vjk2SDEyYTEyIDEyIDAgMCAxLTEyLTEyeiIvPjxwYXRoIGZpbGw9IiNmODhmY2MiIGQ9Ik05NiAxMmExMiAxMiAwIDAgMC0xMi0xMkg3MFY0MUg5NnoiLz48cGF0aCBmaWxsPSIjZGU3MWIwIiBkPSJNOTYgNDBINzBWOTZIODRhMTIgMTIgMCAwIDAgMTItMTJ6Ii8+PC9zdmc+" alt="" width="96" height="96"> Mullion</h1><p>アプリを自由に配置できるフリーソフト</p><p class="page-buttons"><a class="page-button" href="https://github.com/MullionDesk/mullion/releases/latest/download/Mullion-win64.zip" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 300 300" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M123 26L0 42L0 144L123 144zM0 259L123 276L123 156L0 156zM136 157L137 277L300 300L300 157zM300 0L137 23L137 144L300 144z"/></svg>Windows 版をダウンロード</a></p></header><div class="page-start"><button type="button" class="btn" onclick="muPage.start()">デモを開く</button> <button type="button" class="btn" lang="en" onclick="muPage.show('en')">English</button><p>デモは PC での利用をおすすめします。</p></div><h2>インストール</h2><p>ダウンロードした zip を展開し、<code>Mullion.exe</code> を実行してください。</p><p>「WindowsによってPCが保護されました」と表示された場合は、<strong>詳細情報</strong>、<strong>実行</strong>の順にクリックしてください。Mullion に電子署名がないために表示されるものです。スマート アプリ コントロールが有効な PC では、起動できない場合があります。</p><h2>デモ</h2><p>このページで Mullion を実際に操作できます。</p><ul><li>チュートリアルの<strong>開始</strong>を押すと、基本操作を順番に試せます。</li><li>メモとレイアウトは、お使いのブラウザに保存されます。</li></ul><h2>特徴</h2><ul><li>ウィンドウの分割、サイズ変更、折りたたみができます。レイアウトは自動で保存されます。</li><li>ウィンドウ間で値をコピーしたり、リンクして連動させたりできます。</li><li>プラグインで様々なアプリを追加できます。プラグインによっては別途連携ソフトの導入が必要です。</li></ul><h2>アンインストール</h2><p>Mullion を終了してから、展開したフォルダを削除してください。設定と作成したデータも削除する場合は、<code>%LOCALAPPDATA%\Mullion</code> を削除してください。</p><h2>ライセンス</h2><p>MIT ライセンスです。ソースコードは <a href="https://github.com/MullionDesk/mullion" target="_blank" rel="noopener noreferrer">GitHub</a> で公開しています。</p><noscript><p>デモには JavaScript が必要です。</p></noscript></div>
+              <header class="mu-problem-head">
+                <h1 data-loading="title"></h1>
+                <p data-loading="body"></p>
+              </header>
+              <section class="mu-problem-section">
+                <div class="mu-loading-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="mu-loading-fill"></div>
+                </div>
+                <div class="mu-loading-line">
+                  <span class="mu-loading-label" data-loading="label"></span>
+                  <span class="mu-loading-percent" data-loading="percent">0%</span>
+                </div>
+              </section>
+            </main>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("mu-loading");
+  if (!root) return;
+  var tables = window.BW_TRANSLATIONS || {};
+  var lang = (window.__MU_SETTINGS__ || {}).language || "en";
+  function say(key, vars) {
+    var text = (tables[lang] || {})[key] || (tables.en || {})[key] || key;
+    return vars ? text.replace(/\{(\w+)\}/g, function (all, name) { return vars[name] === undefined ? all : String(vars[name]); }) : text;
+  }
+  function field(name) { return root.querySelector('[data-loading="' + name + '"]'); }
+  function put(name, key, vars) { field(name).textContent = say(key, vars); }
+  var bar = root.querySelector(".mu-loading-bar");
+  var fill = root.querySelector(".mu-loading-fill");
+  var shown = 0;
+  var ended = false;
+  put("window", "mu.loading.window");
+  put("title", "mu.loading.title");
+  put("body", "mu.loading.body");
+  put("label", "mu.loading.shell");
+
+  function move(percent) {
+    // Only forward: a step that reports less than what is shown is a step reported late.
+    shown = Math.max(shown, Math.min(100, percent));
+    fill.style.width = shown + "%";
+    bar.setAttribute("aria-valuenow", String(Math.round(shown)));
+    field("percent").textContent = Math.round(shown) + "%";
+  }
+  function listen(on) {
+    var call = on ? "addEventListener" : "removeEventListener";
+    window[call]("error", onError, true);
+    window[call]("unhandledrejection", fail);
+  }
+  function onError(event) {
+    // A script that did not load, or one that threw. Not a picture, a style or a font: the page goes on without those.
+    if (event.target === window || (event.target && event.target.tagName === "SCRIPT")) fail();
+  }
+  function fail() {
+    if (ended) return;
+    ended = true;
+    listen(false);
+    root.dataset.state = "failed";
+    root.querySelector(".mu-loading-icon").className = "bi bi-exclamation-triangle-fill mu-problem-icon mu-loading-icon";
+    put("window", "mu.startup.window");
+    put("title", "mu.loading.failedTitle");
+    put("body", "mu.loading.failedBody");
+    var section = document.createElement("section");
+    section.className = "mu-problem-section";
+    root.querySelector(".mu-problem").append(section);
+    if (window.muProblemRestart) window.muProblemRestart(section, { restart: say("mu.action.restart"), confirm: say("mu.confirm.restartBody"), working: say("mu.status.restarting"), restartFailed: say("mu.status.restartFailed") });
+  }
+  function finish() {
+    if (ended) return;
+    ended = true;
+    listen(false);
+    move(100);
+    put("label", "mu.loading.done");
+    setTimeout(function () {
+      root.classList.add("is-done");
+      setTimeout(function () { root.remove(); }, 260);
+    }, 120);
+  }
+  listen(true);
+  window.__muLoading = {
+    step: function (percent, key, vars) {
+      if (ended) return;
+      move(percent);
+      if (key) put("label", key, vars);
+    },
+    fail: fail,
+    finish: finish,
+  };
+  move(3);
+})();
+</script>
+
+<div class="app-shell">
+  <div class="app-content">
+    <input id="file-input" type="file" accept=".json,application/json" hidden />
+
+    <div class="mu-stage" id="stage">
+      <!-- window tree rendered by static/js/mullion -->
+    </div>
+
+    <!-- The only chrome left: with no windows there is nowhere to put an
+         item, so the way back has to live outside the layout. -->
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="icon">&#9634;</div>
+      <div data-i18n="mu.empty.title">No windows.</div>
+      <button class="btn" id="add-btn" data-i18n="mu.empty.add">Add a window</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

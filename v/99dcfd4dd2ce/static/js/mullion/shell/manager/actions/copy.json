@@ -1,0 +1,16 @@
+{
+  "id": "manager.copy",
+  "permissions": [
+    "profiles:manage",
+    "clipboard:write"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

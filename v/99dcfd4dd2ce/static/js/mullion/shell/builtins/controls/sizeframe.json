@@ -1,0 +1,9 @@
+{
+  "id": "sizeframe",
+  "writes": false,
+  "label": "mu.control.sizeframe",
+  "extends": "canvas",
+  "script": true,
+  "why": "An image size as a frame of its shape on the shell's canvas, with its width × height and its aspect ratio",
+  "params": {}
+}

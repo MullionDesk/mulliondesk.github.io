@@ -1,0 +1,31 @@
+{
+  "name": "library",
+  "version": "3.1.0",
+  "role": "data",
+  "deps": [
+    "server",
+    "media",
+    "values"
+  ],
+  "api": [
+    "libraryGrants",
+    "watchLibrary",
+    "saved",
+    "savedOfType",
+    "savedValue",
+    "loadLibrary",
+    "saveValue",
+    "deleteValue",
+    "pictureItself",
+    "store",
+    "catchUp"
+  ],
+  "writes": [
+    "saveValue",
+    "deleteValue",
+    "loadLibrary"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

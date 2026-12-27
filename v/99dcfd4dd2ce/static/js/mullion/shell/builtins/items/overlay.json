@@ -1,0 +1,17 @@
+{
+  "id": "overlay",
+  "label": "mu.item.overlay",
+  "icon": "bounding-box",
+  "standalone": true,
+  "permissions": [],
+  "presets": false,
+  "defaultPreset": "overlay/default.json",
+  "properties": {
+    "active": { "type": "boolean", "label": "mu.prop.overlay.active" },
+    "items": { "type": "boolean", "label": "mu.overlay.items" },
+    "controls": { "type": "boolean", "label": "mu.overlay.controls" },
+    "values": { "type": "boolean", "label": "mu.overlay.values" },
+    "names": { "type": "boolean", "label": "mu.prop.overlay.names" }
+  },
+  "screen": "core.overlay"
+}

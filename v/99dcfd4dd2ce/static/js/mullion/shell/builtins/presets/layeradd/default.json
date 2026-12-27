@@ -1,0 +1,10 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "layeradd",
+    "values": {
+      "groups": []
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "core.profile.manager",
+  "permissions": ["launcher:open"],
+  "params": {},
+  "results": {}
+}

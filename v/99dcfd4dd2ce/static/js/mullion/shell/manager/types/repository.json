@@ -1,0 +1,42 @@
+{
+  "id": "manager.repository",
+  "label": "manager.repository",
+  "icon": "git",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "label": "manager.url"
+    },
+    "count": {
+      "type": "string",
+      "label": "manager.repository.count"
+    },
+    "read": {
+      "type": "string",
+      "label": "manager.repository.read"
+    },
+    "problem": {
+      "type": "string",
+      "label": "mu.field.error"
+    },
+    "hasProblem": {
+      "type": "boolean"
+    },
+    "canRemove": {
+      "type": "boolean"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "name"
+  }
+}

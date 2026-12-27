@@ -1,0 +1,24 @@
+{
+  "name": "build",
+  "version": "3.0.0",
+  "role": "extension",
+  "deps": [
+    "registry",
+    "values",
+    "media"
+  ],
+  "api": [
+    "API_VERSION",
+    "apiProblem",
+    "buildPlugin",
+    "contributedBy",
+    "contributedTo",
+    "contributorsTo",
+    "hooksPending",
+    "registerService",
+    "pluginName"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

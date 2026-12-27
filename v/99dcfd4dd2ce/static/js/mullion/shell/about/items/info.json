@@ -1,0 +1,469 @@
+{
+  "id": "about.info",
+  "label": "about.item.info",
+  "icon": "info-circle",
+  "standalone": true,
+  "permissions": [
+    "about:read",
+    "clipboard:write",
+    "plugins:read",
+    "window:write",
+    "app:control",
+    "launcher:open",
+    "update:install"
+  ],
+  "presets": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "source": "about.version",
+      "readonly": true
+    },
+    "commit": {
+      "type": "string",
+      "source": "about.commit",
+      "readonly": true
+    },
+    "data": {
+      "type": "string",
+      "source": "about.data",
+      "readonly": true
+    },
+    "plugins": {
+      "type": "string",
+      "source": "about.plugins",
+      "readonly": true
+    },
+    "python": {
+      "type": "string",
+      "source": "about.python",
+      "readonly": true
+    },
+    "system": {
+      "type": "string",
+      "source": "about.system",
+      "readonly": true
+    },
+    "dataDir": {
+      "type": "string",
+      "source": "about.dataDir",
+      "readonly": true
+    },
+    "software": {
+      "type": "list",
+      "source": "about.software",
+      "each": {
+        "type": "about.software"
+      },
+      "label": "about.section.software",
+      "readonly": true
+    },
+    "hasManager": {
+      "type": "boolean",
+      "source": "about.hasManager",
+      "label": "mu.profile.manager",
+      "readonly": true
+    }
+  },
+  "derived": {
+    "datasets": {
+      "label": "about.section.datasets",
+      "type": "list",
+      "each": {
+        "type": "about.dataset"
+      },
+      "from": {
+        "script": "about.datasets"
+      }
+    },
+    "hasDatasets": {
+      "label": "about.section.datasets",
+      "type": "boolean",
+      "from": {
+        "script": "about.hasDatasets"
+      }
+    },
+    "update": {
+      "label": "about.update",
+      "type": "list",
+      "each": {
+        "type": "about.update"
+      },
+      "from": {
+        "script": "about.update"
+      }
+    }
+  },
+  "actions": {
+    "notice": {
+      "use": "core.screen",
+      "with": {
+        "type": "pluginnotice",
+        "prop": "notice"
+      },
+      "inputs": {
+        "value": {
+          "payload": "notice"
+        }
+      }
+    },
+    "copy": {
+      "use": "about.copy",
+      "inputs": [
+        "version",
+        "commit",
+        "data",
+        "plugins",
+        "python",
+        "system",
+        "dataDir"
+      ]
+    },
+    "play": {
+      "use": "open",
+      "with": {
+        "screen": "about.game"
+      }
+    },
+    "manager": {
+      "use": "core.profile.manager"
+    },
+    "check": {
+      "use": "about.updateCheck"
+    },
+    "changes": {
+      "use": "about.updateChanges"
+    },
+    "download": {
+      "use": "about.updateDownload"
+    },
+    "restart": {
+      "use": "about.updateRestart"
+    }
+  },
+  "layout": [
+    {
+      "control": "about.logo",
+      "key": "logo",
+      "options": {
+        "version": {
+          "bind": "version"
+        },
+        "play": "play"
+      }
+    },
+    {
+      "control": "card",
+      "key": "update",
+      "each": {
+        "bind": "update"
+      },
+      "as": "now",
+      "options": {
+        "label": "about.update"
+      },
+      "slots": {
+        "body": [
+          {
+            "control": "textbox",
+            "key": "last",
+            "options": {
+              "value": {
+                "bind": "now.last"
+              }
+            },
+            "row": true,
+            "visible": {
+              "bind": "now.hasLast"
+            }
+          },
+          {
+            "control": "textbox",
+            "key": "state",
+            "options": {
+              "value": {
+                "bind": "now.state"
+              }
+            },
+            "row": true
+          },
+          {
+            "control": "prose",
+            "key": "how",
+            "options": {
+              "text": {
+                "bind": "now.how"
+              }
+            },
+            "visible": {
+              "bind": "now.hasHow"
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "check",
+            "options": {
+              "label": "about.update.check",
+              "button": {
+                "key": "check",
+                "verb": "check",
+                "title": "about.update.checkTitle",
+                "action": "check"
+              }
+            },
+            "visible": {
+              "bind": "now.canCheck"
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "changes",
+            "options": {
+              "label": "about.update.changes",
+              "button": {
+                "key": "changes",
+                "verb": "external",
+                "title": "about.update.changesTitle",
+                "action": "changes"
+              }
+            },
+            "visible": {
+              "bind": "now.canSee"
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "page",
+            "options": {
+              "label": "about.update.byPage",
+              "button": {
+                "key": "page",
+                "verb": "external",
+                "title": "about.update.changesTitle",
+                "action": "changes"
+              }
+            },
+            "visible": {
+              "bind": "now.hasHow"
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "download",
+            "options": {
+              "label": "about.update.download",
+              "button": {
+                "key": "download",
+                "verb": "download",
+                "title": "about.update.downloadTitle",
+                "action": "download"
+              }
+            },
+            "visible": {
+              "bind": "now.canGet"
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "restart",
+            "options": {
+              "label": "about.update.restart",
+              "button": {
+                "key": "restart",
+                "verb": "restart",
+                "title": "about.update.restartTitle",
+                "action": "restart"
+              }
+            },
+            "visible": {
+              "bind": "now.canRestart"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "control": "rowbutton",
+      "key": "manager",
+      "options": {
+        "label": "mu.profile.manager",
+        "button": {
+          "key": "manager",
+          "verb": "openManager",
+          "title": "mu.profile.managerTitle",
+          "action": "manager"
+        }
+      },
+      "visible": {
+        "bind": "hasManager"
+      }
+    },
+    {
+      "control": "card",
+      "key": "facts",
+      "options": {
+        "label": "about.section.facts"
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "copy",
+            "verb": "copy",
+            "title": "about.action.copy",
+            "action": "copy"
+          }
+        ]
+      },
+      "layout": [
+        {
+          "control": "props",
+          "key": "rows",
+          "options": {
+            "entries": [
+              "version",
+              "commit",
+              "data",
+              "plugins",
+              "python",
+              "system",
+              "dataDir"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "datasets",
+      "visible": {
+        "bind": "hasDatasets"
+      },
+      "options": {
+        "label": "about.section.datasets"
+      },
+      "layout": [
+        {
+          "control": "list",
+          "key": "datasets-list",
+          "options": {
+            "icon": "database",
+            "of": {
+              "bind": "datasets"
+            }
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "dataset",
+              "each": {
+                "bind": "datasets"
+              },
+              "as": "one",
+              "options": {
+                "label": {
+                  "bind": "one.name"
+                },
+                "icon": "database"
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": "textbox",
+                    "key": "license",
+                    "options": {
+                      "value": {
+                        "bind": "one.license"
+                      }
+                    },
+                    "row": true,
+                    "visible": {
+                      "bind": "one.hasLicense"
+                    }
+                  },
+                  {
+                    "control": "rowbutton",
+                    "key": "notice",
+                    "options": {
+                      "label": "mu.item.pluginnotice",
+                      "button": {
+                        "key": "notice",
+                        "verb": "show",
+                        "title": "mu.plugin.noticeTitle",
+                        "action": "notice"
+                      }
+                    },
+                    "visible": {
+                      "bind": "one.hasNotice"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "software",
+      "options": {
+        "label": "about.section.software"
+      },
+      "layout": [
+        {
+          "control": "list",
+          "key": "software-list",
+          "options": {
+            "icon": "box",
+            "of": {
+              "bind": "software"
+            },
+            "port": {
+              "bind": "software"
+            }
+          },
+          "layout": [
+            {
+              "control": "card",
+              "key": "software",
+              "each": {
+                "bind": "software"
+              },
+              "as": "one",
+              "options": {
+                "label": {
+                  "bind": "one.name"
+                },
+                "icon": "box"
+              },
+              "slots": {
+                "body": [
+                  {
+                    "control": "textbox",
+                    "key": "license",
+                    "options": {
+                      "value": {
+                        "bind": "one.license"
+                      }
+                    },
+                    "row": true
+                  },
+                  {
+                    "control": "textbox",
+                    "key": "copyright",
+                    "options": {
+                      "value": {
+                        "bind": "one.copyright"
+                      }
+                    },
+                    "row": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

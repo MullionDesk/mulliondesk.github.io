@@ -1,0 +1,14 @@
+{
+  "id": "apps.reset",
+  "concurrency": "queue",
+  "permissions": [
+    "apps:read",
+    "apps:write"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {}
+}

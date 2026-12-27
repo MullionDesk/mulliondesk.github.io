@@ -1,0 +1,27 @@
+{
+  "name": "builtins",
+  "version": "1.0.1",
+  "role": "extension",
+  "deps": [
+    "i18n",
+    "registry",
+    "values",
+    "items",
+    "library",
+    "media",
+    "ports",
+    "shares",
+    "apps",
+    "properties",
+    "render",
+    "mount",
+    "build",
+    "server"
+  ],
+  "api": [
+    "builtinsCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

@@ -1,0 +1,39 @@
+{
+  "id": "core.execution",
+  "label": "mu.runs.vtype.historyrun",
+  "icon": "clock-history",
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "data"
+    }
+  },
+  "portAccepts": [],
+  "sample": {
+    "default": {
+      "id": "h0",
+      "name": "run",
+      "value": {
+        "app": "",
+        "at": ""
+      }
+    }
+  },
+  "defaultControl": "summary",
+  "list": {
+    "storable": false
+  },
+  "preset": {
+    "list": {
+      "label": "mu.runs.vtype.historyentries",
+      "icon": "clock-history"
+    }
+  }
+}

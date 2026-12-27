@@ -1,0 +1,24 @@
+{
+  "id": "pluginnotice",
+  "label": "mu.item.pluginnotice",
+  "icon": "file-text",
+  "standalone": true,
+  "permissions": ["plugins:read"],
+  "presets": false,
+  "properties": {
+    "notice": { "type": "string", "label": "mu.item.pluginnotice", "port": false }
+  },
+  "derived": {
+    "plugin": { "type": "string", "label": "mu.section.plugins", "from": { "script": "core.plugins.noticeOf" } },
+    "text": { "type": "string", "label": "mu.item.pluginnotice", "from": { "script": "core.plugins.notice" } },
+    "problem": { "type": "string", "label": "mu.field.error", "from": { "script": "core.plugins.noticeProblem" } },
+    "hasText": { "type": "boolean", "label": "mu.item.pluginnotice", "from": { "script": "core.plugins.hasNotice" } },
+    "hasProblem": { "type": "boolean", "label": "mu.field.error", "from": { "script": "core.plugins.hasNoticeProblem" } }
+  },
+  "layout": [
+    { "control": "card", "key": "notice", "visible": { "bind": "hasText" }, "options": { "label": { "bind": "plugin" }, "icon": "file-text" }, "layout": [
+      { "control": "prose", "key": "text", "options": { "text": { "bind": "text" } } }
+    ] },
+    { "control": "textbox", "key": "problem", "row": true, "visible": { "bind": "hasProblem" }, "options": { "value": { "bind": "problem" } } }
+  ]
+}

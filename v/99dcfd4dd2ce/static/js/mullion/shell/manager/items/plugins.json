@@ -1,0 +1,299 @@
+{
+  "id": "manager.plugins",
+  "label": "manager.plugins",
+  "icon": "plug",
+  "standalone": true,
+  "permissions": [
+    "plugins:install",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "lesson": {
+      "label": "manager.plugins.recommendedTitle",
+      "type": "boolean",
+      "port": false
+    },
+    "gotAll": {
+      "label": "manager.plugins.recommendedTitle",
+      "type": "boolean",
+      "port": false
+    }
+  },
+  "derived": {
+    "offers": {
+      "label": "manager.plugins",
+      "type": "boolean",
+      "from": {
+        "script": "manager.plugins.offers"
+      }
+    },
+    "results": {
+      "label": "manager.plugins",
+      "type": "list",
+      "each": {
+        "type": "manager.pluginRow"
+      },
+      "view": {
+        "list": "plugins",
+        "size": 100
+      },
+      "from": {
+        "script": "manager.plugins.results"
+      }
+    },
+    "repositories": {
+      "label": "manager.repositories",
+      "type": "list",
+      "each": {
+        "type": "manager.repository"
+      },
+      "from": {
+        "script": "manager.plugins.repositories"
+      }
+    },
+    "someRecommended": {
+      "label": "manager.plugins",
+      "type": "boolean",
+      "from": {
+        "script": "manager.plugins.someRecommended"
+      }
+    },
+    "someUpdates": {
+      "label": "manager.plugins",
+      "type": "boolean",
+      "from": {
+        "script": "manager.plugins.someUpdates"
+      }
+    },
+    "opened": {
+      "label": "manager.plugin",
+      "type": "string",
+      "from": {
+        "script": "manager.plugins.opened"
+      },
+      "writable": true
+    }
+  },
+  "actions": {
+    "recommended": {
+      "use": "manager.recommended",
+      "outputs": {
+        "all": "gotAll"
+      }
+    },
+    "updates": {
+      "use": "manager.updates"
+    },
+    "check": {
+      "use": "manager.check"
+    },
+    "zip": {
+      "use": "core.screen",
+      "with": {
+        "type": "manager.fromzip",
+        "prop": "",
+        "value": ""
+      }
+    },
+    "addRepository": {
+      "use": "core.screen",
+      "with": {
+        "type": "manager.addrepository",
+        "prop": "",
+        "value": ""
+      }
+    },
+    "dropRepository": {
+      "use": "manager.droprepository",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "rowbutton",
+      "key": "first",
+      "visible": {
+        "bind": "offers"
+      },
+      "options": {
+        "label": "manager.plugins.recommendedTitle",
+        "button": {
+          "key": "first",
+          "verb": "download",
+          "title": "manager.plugins.recommendedTitle",
+          "action": "recommended"
+        }
+      }
+    },
+    {
+      "control": "list",
+      "key": "plugins",
+      "options": {
+        "label": "manager.plugins",
+        "icon": "plug",
+        "count": true,
+        "of": {
+          "bind": "results"
+        },
+        "search": true,
+        "filters": [
+          {
+            "field": "state",
+            "label": "manager.state",
+            "icon": "check2-circle"
+          },
+          {
+            "field": "origin",
+            "label": "manager.plugin.origin",
+            "icon": "git"
+          }
+        ]
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "updates",
+            "verb": "refresh",
+            "title": "manager.plugins.updatesTitle",
+            "action": "updates",
+            "visible": {
+              "bind": "someUpdates"
+            }
+          },
+          {
+            "key": "recommended",
+            "verb": "download",
+            "title": "manager.plugins.recommendedTitle",
+            "action": "recommended",
+            "visible": {
+              "bind": "someRecommended"
+            }
+          },
+          {
+            "key": "check",
+            "verb": "check",
+            "title": "manager.plugins.checkTitle",
+            "action": "check"
+          },
+          {
+            "key": "zip",
+            "verb": "load",
+            "title": "manager.fromzip.title",
+            "action": "zip"
+          }
+        ]
+      },
+      "layout": [
+        {
+          "control": "picker",
+          "key": "list",
+          "options": {
+            "entries": {
+              "bind": "results"
+            },
+            "selected": {
+              "bind": "opened"
+            },
+            "value": {
+              "bind": "opened"
+            },
+            "bare": true
+          }
+        }
+      ]
+    },
+    {
+      "control": "list",
+      "key": "repositories",
+      "options": {
+        "label": "manager.repositories",
+        "icon": "git",
+        "of": {
+          "bind": "repositories"
+        },
+        "add": {
+          "action": "addRepository",
+          "title": "manager.addrepository.title"
+        }
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "repository",
+          "each": {
+            "bind": "repositories"
+          },
+          "as": "repository",
+          "options": {
+            "label": {
+              "bind": "repository.name"
+            }
+          },
+          "slots": {
+            "tools": [
+              {
+                "key": "drop",
+                "verb": "release",
+                "title": "manager.repository.dropTitle",
+                "action": "dropRepository",
+                "visible": {
+                  "bind": "repository.canRemove"
+                }
+              }
+            ],
+            "body": [
+              {
+                "control": "textbox",
+                "key": "url",
+                "options": {
+                  "value": {
+                    "bind": "repository.url"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "count",
+                "options": {
+                  "value": {
+                    "bind": "repository.count"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "read",
+                "options": {
+                  "value": {
+                    "bind": "repository.read"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "problem",
+                "options": {
+                  "value": {
+                    "bind": "repository.problem"
+                  }
+                },
+                "row": true,
+                "visible": {
+                  "bind": "repository.hasProblem"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

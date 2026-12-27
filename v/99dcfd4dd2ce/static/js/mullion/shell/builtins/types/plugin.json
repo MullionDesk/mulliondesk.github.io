@@ -1,0 +1,141 @@
+{
+  "id": "core.plugin",
+  "label": "mu.item.pluginstatus",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string",
+      "label": "mu.field.id"
+    },
+    "title": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "label": "mu.field.id"
+    },
+    "about": {
+      "type": "string"
+    },
+    "hasAbout": {
+      "type": "boolean"
+    },
+    "status": {
+      "type": "string",
+      "label": "mu.field.status"
+    },
+    "error": {
+      "type": "string",
+      "label": "mu.field.error"
+    },
+    "hasError": {
+      "type": "boolean"
+    },
+    "requires": {
+      "type": "string",
+      "label": "mu.field.requires"
+    },
+    "requiredBy": {
+      "type": "string",
+      "label": "mu.field.requiredBy"
+    },
+    "permissions": {
+      "type": "string",
+      "label": "mu.field.permissions"
+    },
+    "libraries": {
+      "type": "string",
+      "label": "mu.field.libraries"
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "switchable": {
+      "type": "boolean"
+    },
+    "switchVerb": {
+      "type": "string"
+    },
+    "switchTitle": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "label": "mu.field.pluginKind"
+    },
+    "repository": {
+      "type": "string",
+      "label": "mu.field.pluginRepository"
+    },
+    "hasRepository": {
+      "type": "boolean"
+    },
+    "license": {
+      "type": "string",
+      "label": "mu.field.license"
+    },
+    "hasLicense": {
+      "type": "boolean"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "hasNotice": {
+      "type": "boolean"
+    },
+    "grantable": {
+      "type": "boolean"
+    },
+    "granted": {
+      "type": "string",
+      "label": "mu.field.permissions"
+    },
+    "grantItems": {
+      "type": "data"
+    },
+    "nodes": {
+      "type": "string",
+      "label": "mu.field.nodes"
+    },
+    "hasNodes": {
+      "type": "boolean"
+    },
+    "nodeItems": {
+      "type": "data"
+    },
+    "changed": {
+      "type": "string",
+      "label": "mu.field.changed"
+    },
+    "hasChanged": {
+      "type": "boolean"
+    },
+    "hasRequires": {
+      "type": "boolean"
+    },
+    "hasRequiredBy": {
+      "type": "boolean"
+    },
+    "hasLibraries": {
+      "type": "boolean"
+    },
+    "hasPermissions": {
+      "type": "boolean"
+    },
+    "someOff": {
+      "type": "boolean"
+    },
+    "allPermissions": {
+      "type": "data"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "title"
+  }
+}

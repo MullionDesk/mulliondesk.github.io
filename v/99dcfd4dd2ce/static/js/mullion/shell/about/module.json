@@ -1,0 +1,14 @@
+{
+  "name": "about",
+  "version": "1.0.0",
+  "role": "extension",
+  "deps": [
+    "i18n"
+  ],
+  "api": [
+    "aboutCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "about.logo",
+  "writes": false,
+  "label": "about.control.logo",
+  "extends": "canvas",
+  "script": true,
+  "standalone": true,
+  "why": "Draws Mullion's logo, its name and its version on the shell's canvas: the logo in its own colours, the words in the theme's.",
+  "params": {
+    "version": {
+      "type": "string",
+      "bind": "read"
+    },
+    "play": {
+      "type": "action"
+    }
+  },
+  "sampleParams": {
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "core.presetlist.edit",
+  "permissions": [
+    "store:read",
+    "window:write"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

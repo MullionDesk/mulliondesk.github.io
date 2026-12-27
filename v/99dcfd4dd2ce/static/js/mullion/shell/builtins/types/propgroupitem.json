@@ -1,0 +1,19 @@
+{
+  "id": "propgroup.item",
+  "base": "named",
+  "label": "mu.vtype.variable",
+  "icon": "collection",
+  "port": "propgroup.item",
+  "defaultControl": "summary",
+  "preview": {
+    "control": "variable",
+    "edit": "variableeditor"
+  },
+  "list": {},
+  "preset": {
+    "list": {
+      "label": "mu.vtype.variables",
+      "icon": "collection"
+    }
+  }
+}

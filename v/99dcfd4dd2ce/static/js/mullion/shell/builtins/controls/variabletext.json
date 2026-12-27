@@ -1,0 +1,18 @@
+{
+  "id": "variabletext",
+  "writes": true,
+  "label": "mu.control.variabletext",
+  "extends": "texteditor",
+  "script": true,
+  "why": "A text with variables: the text card with its variables as marks, badges over runs of characters the textarea holds like any others, and what is typed taken back into the text and the list of its variables",
+  "params": {
+    "embeds": {
+      "type": "data",
+      "bind": "readwrite"
+    },
+    "variables": {
+      "type": "data",
+      "bind": "read"
+    }
+  }
+}

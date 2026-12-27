@@ -1,0 +1,43 @@
+{
+  "id": "picker",
+  "writes": true,
+  "label": "mu.control.picker",
+  "script": true,
+  "why": "Selecting from a list is an edit like any other: the chosen id goes through the property's set(), not straight into props. A list to choose one from. An entry is {id, primary, secondary, image?}; with a picture in any entry, each row keeps a place for one before the name; with `pictures`, every row shows one, and an entry with none shows its `icon` there instead. Always in a card -- a list is a card, like every other list control (see listCard) -- so it folds, has the grip of one, and is not a bare run of rows among a window's properties.",
+  "params": {
+    "entries": {
+      "type": "data",
+      "bind": "read"
+    },
+    "selected": {
+      "type": "string",
+      "bind": "read"
+    },
+    "bare": {
+      "type": "boolean"
+    },
+    "pictures": {
+      "type": "boolean"
+    },
+    "toggle": {
+      "type": "boolean"
+    }
+  },
+  "needs": [
+    "set"
+  ],
+  "sampleParams": {
+    "entries": [
+      {
+        "id": "alpha",
+        "primary": "Alpha",
+        "secondary": "first"
+      },
+      {
+        "id": "beta",
+        "primary": "Beta",
+        "secondary": "second"
+      }
+    ]
+  }
+}
