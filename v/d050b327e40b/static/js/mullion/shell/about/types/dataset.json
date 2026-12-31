@@ -1,0 +1,16 @@
+{
+  "id": "about.dataset",
+  "label": "about.vtype.dataset",
+  "icon": "database",
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "name": { "type": "string" },
+    "license": { "type": "string", "label": "about.field.license" },
+    "hasLicense": { "type": "boolean" },
+    "notice": { "type": "string" },
+    "hasNotice": { "type": "boolean" }
+  },
+  "defaultControl": "summary",
+  "format": { "field": "name" }
+}

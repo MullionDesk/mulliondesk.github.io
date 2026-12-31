@@ -1,0 +1,25 @@
+{
+  "id": "core.runentry",
+  "label": "mu.runs.vtype.historyrun",
+  "icon": "clock-history",
+  "storable": false,
+  "port": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "primary": {
+      "type": "string"
+    },
+    "secondary": {
+      "type": "string"
+    },
+    "image": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "about.update",
+  "label": "about.update",
+  "icon": "arrow-repeat",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "state": {
+      "type": "string",
+      "label": "about.update.state"
+    },
+    "canCheck": {
+      "type": "boolean"
+    },
+    "canSee": {
+      "type": "boolean"
+    },
+    "canGet": {
+      "type": "boolean"
+    },
+    "canRestart": {
+      "type": "boolean"
+    },
+    "last": {
+      "type": "string",
+      "label": "about.update.last"
+    },
+    "hasLast": {
+      "type": "boolean"
+    },
+    "how": {
+      "type": "string"
+    },
+    "hasHow": {
+      "type": "boolean"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "state"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "popupchoice",
+  "writes": true,
+  "label": "mu.control.popupchoice",
+  "script": true,
+  "why": "One of several, behind one button of a bar: the button says the one chosen, with an icon for what is chosen, and its popup says at the top what that is. The same button and popup as popupchecklist, where several are ticked. `choices` is [{value, label}]; `title` is what is chosen (the value's own name where it is not given).",
+  "maxSize": {
+    "height": 40
+  },
+  "params": {
+    "choices": {
+      "type": "data",
+      "bind": "read"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "sampleParams": {
+    "icon": "sort-down",
+    "choices": [
+      {
+        "value": "a",
+        "label": "A"
+      },
+      {
+        "value": "b",
+        "label": "B"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "colorview",
+  "writes": false,
+  "label": "mu.control.colorview",
+  "script": true,
+  "why": "A colour shown, not changed: the colour as a bar and its code (#rrggbb). colorcard is the one that writes it.",
+  "params": {
+    "port": {
+      "type": "data"
+    },
+    "inCard": {
+      "type": "boolean"
+    }
+  },
+  "sampleParams": {}
+}

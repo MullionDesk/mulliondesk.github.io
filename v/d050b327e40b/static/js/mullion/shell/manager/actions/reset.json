@@ -1,0 +1,14 @@
+{
+  "id": "manager.reset",
+  "permissions": [
+    "profiles:manage",
+    "layout:write"
+  ],
+  "params": {
+    "atStart": {
+      "type": "boolean"
+    }
+  },
+  "results": {},
+  "requires": {}
+}

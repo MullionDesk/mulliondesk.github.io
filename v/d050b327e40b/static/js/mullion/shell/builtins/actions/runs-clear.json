@@ -1,0 +1,6 @@
+{
+  "id": "core.runs.clear",
+  "permissions": ["store:read", "store:write", "tasks:read", "tasks:write"],
+  "params": {},
+  "results": {}
+}

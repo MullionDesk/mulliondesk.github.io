@@ -1,0 +1,15 @@
+{
+  "id": "manager.recommended",
+  "permissions": [
+    "plugins:install"
+  ],
+  "params": {},
+  "results": {
+    "all": {
+      "type": "boolean"
+    }
+  },
+  "requires": {},
+  "concurrency": "ignore",
+  "cancellable": true
+}

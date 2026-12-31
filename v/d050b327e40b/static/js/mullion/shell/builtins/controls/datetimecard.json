@@ -1,0 +1,25 @@
+{
+  "id": "datetimecard",
+  "writes": true,
+  "label": "mu.control.datetimecard",
+  "script": true,
+  "why": "A date and a time, or a length of time, as a card: a field for each part between the arrows that move it, with a reset before each half",
+  "needs": [
+    "clock"
+  ],
+  "params": {
+    "port": {
+      "type": "data"
+    },
+    "reset": {
+      "type": "data"
+    },
+    "main": {
+      "type": "data"
+    }
+  },
+  "minSize": {
+    "width": 200,
+    "height": 120
+  }
+}

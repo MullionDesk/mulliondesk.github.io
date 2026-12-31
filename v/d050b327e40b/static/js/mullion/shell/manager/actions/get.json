@@ -1,0 +1,17 @@
+{
+  "id": "manager.get",
+  "permissions": [
+    "plugins:install"
+  ],
+  "params": {
+    "key": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "key": "nonEmpty"
+  },
+  "concurrency": "ignore",
+  "cancellable": true
+}

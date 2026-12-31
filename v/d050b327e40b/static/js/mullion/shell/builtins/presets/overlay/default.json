@@ -1,0 +1,14 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "overlay",
+    "values": {
+      "active": true,
+      "items": true,
+      "controls": true,
+      "values": true,
+      "names": true
+    }
+  }
+}

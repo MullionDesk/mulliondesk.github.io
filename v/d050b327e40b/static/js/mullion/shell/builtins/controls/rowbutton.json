@@ -1,0 +1,26 @@
+{
+  "id": "rowbutton",
+  "writes": false,
+  "label": "mu.control.rowbutton",
+  "script": true,
+  "standalone": true,
+  "why": "One button on a line of its own among the property rows: what it is about at the left, the button at the right, drawn as a card's primary button is and given what that one is given",
+  "params": {
+    "label": {
+      "type": "string"
+    },
+    "hint": {
+      "type": "string"
+    },
+    "button": {
+      "type": "button"
+    }
+  },
+  "sampleParams": {
+    "label": "One",
+    "button": {
+      "key": "one",
+      "verb": "run"
+    }
+  }
+}

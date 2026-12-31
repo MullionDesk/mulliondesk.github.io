@@ -1,0 +1,20 @@
+{
+  "id": "manager.pluginRow",
+  "label": "manager.plugin",
+  "icon": "plug",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "primary": {
+      "type": "string"
+    },
+    "secondary": {
+      "type": "string"
+    }
+  },
+  "defaultControl": "summary"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "manager.profile",
+  "base": "named",
+  "label": "manager.profile",
+  "icon": "person",
+  "port": "profile",
+  "storable": false,
+  "presetNew": false,
+  "defaults": {
+    "accepts": [
+      "profiledata"
+    ]
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "manager.name"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "value": {
+      "type": "manager.profileData",
+      "readonly": true
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "linecard",
+  "writes": true,
+  "label": "mu.control.linecard",
+  "extends": "nodes",
+  "script": true,
+  "why": "a text of one line as one element of a list: a card with its header at the side (grip, close) and the text beside it, one row high",
+  "needs": [
+    "text",
+    "setText"
+  ],
+  "params": {
+    "port": {
+      "type": "data"
+    },
+    "onDiscard": {
+      "type": "data"
+    },
+    "choices": {
+      "type": "data"
+    }
+  }
+}

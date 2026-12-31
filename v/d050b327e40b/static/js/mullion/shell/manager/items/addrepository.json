@@ -1,0 +1,59 @@
+{
+  "id": "manager.addrepository",
+  "label": "manager.addrepository.title",
+  "icon": "git",
+  "standalone": true,
+  "permissions": [
+    "plugins:install",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "url": {
+      "type": "string",
+      "label": "manager.url",
+      "placeholder": "manager.addrepository.placeholder"
+    }
+  },
+  "actions": {
+    "go": {
+      "use": "manager.addrepository",
+      "inputs": {
+        "url": "url"
+      },
+      "outputs": {
+        "url": "url"
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "form",
+      "options": {
+        "label": "manager.addrepository.title"
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "go",
+            "verb": "add",
+            "title": "manager.addrepository.go",
+            "action": "go"
+          }
+        ],
+        "body": [
+          {
+            "control": "props",
+            "key": "fields",
+            "options": {
+              "entries": [
+                "url"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

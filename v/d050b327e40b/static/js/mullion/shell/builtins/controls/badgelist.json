@@ -1,0 +1,30 @@
+{
+  "id": "badgelist",
+  "writes": false,
+  "label": "mu.control.badgelist",
+  "script": true,
+  "why": "a few short names to read at a glance, as pills (an item's permissions, store:read). A badge is { label, title }; with `about` (what it is, in a sentence or two) or `detail` (its name in code) it is pressed to read that. `on` (true or false) marks it on or off, `warning` marks it as one to mind and says why. With `press`, an action given the badge's `value`, what a badge says ends in the button that switches it (`verb` names another than enable and disable); `asks: true` runs the action at once, for one that asks and says the same itself; `fixed: true` leaves it to be read",
+  "standalone": true,
+  "params": {
+    "badges": {
+      "type": "data",
+      "bind": "read"
+    },
+    "press": {
+      "type": "action",
+      "payload": {
+        "value": "data"
+      }
+    }
+  },
+  "sampleParams": {
+    "badges": [
+      {
+        "label": "store:read"
+      },
+      {
+        "label": "frames:write"
+      }
+    ]
+  }
+}

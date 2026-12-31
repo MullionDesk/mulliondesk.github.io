@@ -1,0 +1,14 @@
+{
+  "id": "bays.jump",
+  "concurrency": "queue",
+  "permissions": [
+    "bays:read",
+    "bays:write"
+  ],
+  "params": {
+    "value": {
+      "type": "string"
+    }
+  },
+  "results": {}
+}

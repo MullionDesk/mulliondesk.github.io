@@ -1,0 +1,94 @@
+{
+  "id": "manager.plugin",
+  "label": "manager.plugin",
+  "icon": "plug",
+  "port": false,
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string",
+      "label": "mu.field.id"
+    },
+    "key": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "label": "manager.plugin.name"
+    },
+    "state": {
+      "type": "string",
+      "label": "manager.state"
+    },
+    "reason": {
+      "type": "string",
+      "label": "manager.plugin.reason"
+    },
+    "hasReason": {
+      "type": "boolean"
+    },
+    "about": {
+      "type": "string"
+    },
+    "hasAbout": {
+      "type": "boolean"
+    },
+    "badges": {
+      "type": "data"
+    },
+    "hasBadges": {
+      "type": "boolean"
+    },
+    "needs": {
+      "type": "string",
+      "label": "mu.field.requires"
+    },
+    "hasNeeds": {
+      "type": "boolean"
+    },
+    "origin": {
+      "type": "string",
+      "label": "manager.plugin.origin"
+    },
+    "size": {
+      "type": "string",
+      "label": "manager.plugin.size"
+    },
+    "hasSize": {
+      "type": "boolean"
+    },
+    "license": {
+      "type": "string",
+      "label": "manager.plugin.license"
+    },
+    "hasLicense": {
+      "type": "boolean"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "hasNotice": {
+      "type": "boolean"
+    },
+    "verb": {
+      "type": "string"
+    },
+    "verbTitle": {
+      "type": "string"
+    },
+    "canGet": {
+      "type": "boolean"
+    },
+    "isIn": {
+      "type": "boolean"
+    },
+    "noVerb": {
+      "type": "boolean"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "name"
+  }
+}

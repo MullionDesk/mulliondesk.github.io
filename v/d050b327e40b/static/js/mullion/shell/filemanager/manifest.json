@@ -1,0 +1,51 @@
+{
+  "id": "files",
+  "name": "File Manager",
+  "version": "1.0.0",
+  "description": "Browsing the disk, with where you are kept in the layout and the listing read fresh.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "actions": [
+    "openmkdir.json",
+    "openinfo.json",
+    "say.json",
+    "mkdir.json",
+    "rename.json",
+    "delete.json"
+  ],
+  "controls": [],
+  "items": [
+    "browser.json",
+    "mkdir.json",
+    "info.json"
+  ],
+  "apps": [
+    "browser.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "fs:read",
+    "fs:write",
+    "window:write"
+  ],
+  "provides": {
+    "itemTypes": [
+      "files.browser",
+      "files.mkdir",
+      "files.info"
+    ],
+    "valueTypes": [],
+    "controls": [],
+    "actions": [
+      "files.openmkdir",
+      "files.openinfo",
+      "files.say",
+      "files.mkdir",
+      "files.rename",
+      "files.delete"
+    ],
+    "permissions": []
+  }
+}

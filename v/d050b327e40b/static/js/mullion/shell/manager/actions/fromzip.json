@@ -1,0 +1,20 @@
+{
+  "id": "manager.fromzip",
+  "permissions": [
+    "plugins:install",
+    "window:write"
+  ],
+  "params": {
+    "path": {
+      "type": "filepath"
+    }
+  },
+  "results": {
+    "path": {
+      "type": "filepath"
+    }
+  },
+  "requires": {
+    "path": "nonEmpty"
+  }
+}

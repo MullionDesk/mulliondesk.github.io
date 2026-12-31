@@ -1,0 +1,22 @@
+{
+  "id": "readout",
+  "writes": false,
+  "label": "mu.control.readout",
+  "script": true,
+  "why": "a short value said in a bar, with nothing to change",
+  "standalone": true,
+  "params": {
+    "text": {
+      "type": "label",
+      "bind": "read"
+    },
+    "title": {
+      "type": "label",
+      "bind": "read"
+    }
+  },
+  "sampleParams": {
+    "text": "3/12",
+    "title": "Page"
+  }
+}

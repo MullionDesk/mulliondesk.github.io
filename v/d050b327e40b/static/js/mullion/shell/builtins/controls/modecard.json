@@ -1,0 +1,19 @@
+{
+  "id": "modecard",
+  "writes": true,
+  "label": "mu.control.modecard",
+  "extends": "nodes",
+  "script": true,
+  "why": "A record that holds one of several things, as a card named by its type: the fields of its mode over the rows of the others, another mode taken by taking a preset of it",
+  "params": {
+    "port": {
+      "type": "data"
+    },
+    "onDiscard": {
+      "type": "data"
+    },
+    "inCard": {
+      "type": "boolean"
+    }
+  }
+}

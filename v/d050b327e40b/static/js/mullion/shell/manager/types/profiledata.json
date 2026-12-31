@@ -1,0 +1,87 @@
+{
+  "id": "manager.profileData",
+  "label": "manager.profile",
+  "icon": "person",
+  "port": "profiledata",
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "state": {
+      "type": "string",
+      "label": "manager.state"
+    },
+    "shown": {
+      "type": "enum",
+      "label": "manager.shown",
+      "options": [
+        {
+          "value": "browser",
+          "label": "manager.shown.browser"
+        },
+        {
+          "value": "window",
+          "label": "manager.shown.window"
+        },
+        {
+          "value": "none",
+          "label": "manager.shown.none"
+        }
+      ]
+    },
+    "fixedPort": {
+      "type": "string",
+      "label": "manager.port",
+      "hint": "manager.portHint",
+      "placeholder": "manager.portAuto"
+    },
+    "lan": {
+      "type": "boolean",
+      "label": "manager.lan",
+      "hint": "manager.lanHint"
+    },
+    "url": {
+      "type": "string",
+      "label": "manager.url"
+    },
+    "isDefault": {
+      "type": "boolean",
+      "label": "manager.isDefault"
+    },
+    "data": {
+      "type": "string",
+      "label": "manager.data"
+    },
+    "dir": {
+      "type": "string",
+      "label": "manager.dir"
+    },
+    "hasUrl": {
+      "type": "boolean"
+    },
+    "canCopy": {
+      "type": "boolean"
+    },
+    "openTitle": {
+      "type": "string"
+    },
+    "verb": {
+      "type": "string"
+    },
+    "verbTitle": {
+      "type": "string"
+    },
+    "open": {
+      "type": "boolean"
+    },
+    "canRemove": {
+      "type": "boolean"
+    },
+    "hasFolder": {
+      "type": "boolean"
+    }
+  },
+  "defaultControl": "summary",
+  "format": {
+    "field": "state"
+  }
+}

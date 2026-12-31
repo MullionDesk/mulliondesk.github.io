@@ -1,0 +1,39 @@
+{
+  "id": "profilelist",
+  "label": "mu.item.profilelist",
+  "icon": "people",
+  "standalone": true,
+  "permissions": [
+    "app:control",
+    "launcher:open"
+  ],
+  "presets": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "source": "core.profile.name",
+      "label": "mu.profile.current",
+      "readonly": true
+    },
+    "hasManager": {
+      "type": "boolean",
+      "source": "core.profile.hasManager",
+      "label": "mu.profile.manager",
+      "readonly": true
+    }
+  },
+  "actions": {
+    "manager": { "use": "core.profile.manager" }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "profile",
+      "options": { "label": "mu.item.profilelist", "icon": "person" },
+      "slots": {
+        "lead": [{ "key": "manager", "verb": "openManager", "title": "mu.profile.managerTitle", "action": "manager", "visible": { "bind": "hasManager" } }],
+        "body": [{ "control": "textbox", "key": "name", "options": { "value": { "bind": "name" } }, "row": true }]
+      }
+    }
+  ]
+}

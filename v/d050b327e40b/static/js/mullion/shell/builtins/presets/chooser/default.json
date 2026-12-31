@@ -1,0 +1,10 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "chooser",
+    "values": {
+      "view": "grid"
+    }
+  }
+}

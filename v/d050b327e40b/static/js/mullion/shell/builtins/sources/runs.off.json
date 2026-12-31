@@ -1,0 +1,8 @@
+{
+  "id": "core.runs.off",
+  "label": "mu.runs.value.historyOff",
+  "type": "boolean",
+  "permissions": [],
+  "script": "core.runs.off",
+  "refreshMs": 0
+}

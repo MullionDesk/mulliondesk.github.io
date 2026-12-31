@@ -1,0 +1,242 @@
+{
+  "id": "manager.plugin",
+  "label": "manager.plugin",
+  "icon": "plug",
+  "standalone": true,
+  "permissions": [
+    "plugins:install",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "key": {
+      "type": "string",
+      "label": "manager.plugin"
+    }
+  },
+  "derived": {
+    "chosen": {
+      "label": "manager.plugin",
+      "type": "list",
+      "each": {
+        "type": "manager.plugin"
+      },
+      "from": {
+        "script": "manager.plugins.chosen"
+      }
+    }
+  },
+  "actions": {
+    "get": {
+      "use": "manager.get",
+      "inputs": {
+        "key": {
+          "payload": "key"
+        }
+      }
+    },
+    "notice": {
+      "use": "core.screen",
+      "with": {
+        "type": "pluginnotice",
+        "prop": "notice"
+      },
+      "inputs": {
+        "value": {
+          "payload": "notice"
+        }
+      }
+    },
+    "uninstall": {
+      "use": "manager.uninstall",
+      "inputs": {
+        "key": {
+          "payload": "key"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "card",
+      "key": "plugin",
+      "each": {
+        "bind": "chosen"
+      },
+      "as": "plugin",
+      "options": {
+        "label": {
+          "bind": "plugin.name"
+        }
+      },
+      "slots": {
+        "lead": [
+          {
+            "key": "get",
+            "verb": {
+              "bind": "plugin.verb"
+            },
+            "title": {
+              "bind": "plugin.verbTitle"
+            },
+            "action": "get",
+            "visible": {
+              "bind": "plugin.canGet"
+            }
+          }
+        ],
+        "tools": [
+          {
+            "key": "uninstall",
+            "verb": "delete",
+            "title": "manager.plugin.removeTitle",
+            "action": "uninstall",
+            "visible": {
+              "bind": "plugin.isIn"
+            }
+          }
+        ],
+        "body": [
+          {
+            "control": "textbox",
+            "key": "name",
+            "options": {
+              "value": {
+                "bind": "plugin.name"
+              }
+            },
+            "row": true,
+            "visible": {
+              "bind": "plugin.noVerb"
+            }
+          },
+          {
+            "control": "prose",
+            "key": "about",
+            "options": {
+              "text": {
+                "bind": "plugin.about"
+              }
+            },
+            "visible": {
+              "bind": "plugin.hasAbout"
+            }
+          },
+          {
+            "control": "textbox",
+            "key": "state",
+            "options": {
+              "value": {
+                "bind": "plugin.state"
+              }
+            },
+            "row": true
+          },
+          {
+            "control": "textbox",
+            "key": "reason",
+            "options": {
+              "value": {
+                "bind": "plugin.reason"
+              }
+            },
+            "row": true,
+            "visible": {
+              "bind": "plugin.hasReason"
+            }
+          },
+          {
+            "control": "badgelist",
+            "key": "permissions",
+            "options": {
+              "badges": {
+                "bind": "plugin.badges"
+              }
+            },
+            "row": {
+              "label": "mu.field.permissions"
+            },
+            "visible": {
+              "bind": "plugin.hasBadges"
+            }
+          },
+          {
+            "control": "textbox",
+            "key": "needs",
+            "options": {
+              "value": {
+                "bind": "plugin.needs"
+              }
+            },
+            "row": true,
+            "visible": {
+              "bind": "plugin.hasNeeds"
+            }
+          },
+          {
+            "control": "textbox",
+            "key": "origin",
+            "options": {
+              "value": {
+                "bind": "plugin.origin"
+              }
+            },
+            "row": true
+          },
+          {
+            "control": "textbox",
+            "key": "license",
+            "options": {
+              "value": {
+                "bind": "plugin.license"
+              }
+            },
+            "row": true,
+            "visible": {
+              "bind": "plugin.hasLicense"
+            }
+          },
+          {
+            "control": "rowbutton",
+            "key": "notice",
+            "options": {
+              "label": "mu.item.pluginnotice",
+              "button": {
+                "key": "notice",
+                "verb": "show",
+                "title": "mu.plugin.noticeTitle",
+                "action": "notice"
+              }
+            },
+            "visible": {
+              "bind": "plugin.hasNotice"
+            }
+          },
+          {
+            "control": "textbox",
+            "key": "size",
+            "options": {
+              "value": {
+                "bind": "plugin.size"
+              }
+            },
+            "row": true,
+            "visible": {
+              "bind": "plugin.hasSize"
+            }
+          },
+          {
+            "control": "textbox",
+            "key": "id",
+            "options": {
+              "value": {
+                "bind": "plugin.id"
+              }
+            },
+            "row": true
+          }
+        ]
+      }
+    }
+  ]
+}

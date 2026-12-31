@@ -1,0 +1,384 @@
+{
+  "id": "manager.profiles",
+  "label": "manager.profiles",
+  "icon": "people",
+  "standalone": true,
+  "permissions": [
+    "profiles:manage",
+    "window:write",
+    "layout:write",
+    "clipboard:write"
+  ],
+  "presets": false,
+  "defaultPreset": "profiles/default.json",
+  "properties": {
+    "profiles": {
+      "type": "list",
+      "source": "manager.profiles",
+      "each": {
+        "type": "manager.profile"
+      },
+      "label": "manager.profiles",
+      "readonly": true
+    }
+  },
+  "derived": {
+    "atStart": {
+      "type": "boolean",
+      "label": "manager.atStart",
+      "from": {
+        "script": "manager.atStart"
+      },
+      "writable": true
+    }
+  },
+  "actions": {
+    "new": {
+      "use": "core.screen",
+      "with": {
+        "type": "manager.create",
+        "prop": "",
+        "value": ""
+      }
+    },
+    "toggle": {
+      "use": "manager.toggle",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "open": {
+      "use": "manager.open",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "copy": {
+      "use": "manager.copy",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "shown": {
+      "use": "manager.shown",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "lan": {
+      "use": "manager.lan",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "port": {
+      "use": "manager.port",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "default": {
+      "use": "manager.default",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "rename": {
+      "use": "manager.rename",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        },
+        "value": {
+          "payload": "value"
+        }
+      }
+    },
+    "folder": {
+      "use": "manager.folder",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "remove": {
+      "use": "manager.remove",
+      "inputs": {
+        "id": {
+          "payload": "id"
+        }
+      }
+    },
+    "reset": {
+      "use": "manager.reset",
+      "with": {
+        "atStart": true
+      }
+    },
+    "icon": {
+      "use": "core.screen",
+      "with": {
+        "type": "manager.icon",
+        "prop": "profile"
+      },
+      "inputs": {
+        "value": {
+          "payload": "id"
+        }
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "list",
+      "key": "profile-list",
+      "options": {
+        "icon": "people",
+        "of": {
+          "bind": "profiles"
+        },
+        "add": {
+          "action": "new",
+          "title": "manager.newTitle"
+        }
+      },
+      "layout": [
+        {
+          "control": "card",
+          "key": "profile",
+          "each": {
+            "bind": "profiles"
+          },
+          "as": "profile",
+          "options": {
+            "label": {
+              "bind": "profile.name"
+            },
+            "rename": {
+              "value": {
+                "bind": "profile.name"
+              },
+              "change": "rename"
+            }
+          },
+          "slots": {
+            "lead": [
+              {
+                "key": "toggle",
+                "verb": {
+                  "bind": "profile.value.verb"
+                },
+                "title": {
+                  "bind": "profile.value.verbTitle"
+                },
+                "action": "toggle"
+              }
+            ],
+            "tools": [
+              {
+                "key": "open",
+                "verb": "open",
+                "title": {
+                  "bind": "profile.value.openTitle"
+                },
+                "action": "open",
+                "visible": {
+                  "bind": "profile.value.open"
+                }
+              },
+              {
+                "key": "copy",
+                "verb": "copy",
+                "title": "manager.copyTitle",
+                "action": "copy",
+                "visible": {
+                  "bind": "profile.value.canCopy"
+                }
+              },
+              {
+                "key": "folder",
+                "verb": "external",
+                "title": "manager.folderTitle",
+                "action": "folder",
+                "visible": {
+                  "bind": "profile.value.hasFolder"
+                }
+              },
+              {
+                "key": "remove",
+                "verb": "release",
+                "title": "manager.removeTitle",
+                "action": "remove",
+                "visible": {
+                  "bind": "profile.value.canRemove"
+                }
+              }
+            ],
+            "body": [
+              {
+                "control": "textbox",
+                "key": "state",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.state"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "select",
+                "key": "shown",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.shown"
+                  },
+                  "change": "shown"
+                },
+                "row": true
+              },
+              {
+                "control": "rowbutton",
+                "key": "icon",
+                "options": {
+                  "label": "manager.icon",
+                  "button": {
+                    "key": "icon",
+                    "verb": "choose",
+                    "title": "manager.iconTitle",
+                    "action": "icon"
+                  }
+                }
+              },
+              {
+                "control": "textbox",
+                "key": "port",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.fixedPort"
+                  },
+                  "commit": "blur",
+                  "change": "port"
+                },
+                "row": true
+              },
+              {
+                "control": "checkbox",
+                "key": "lan",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.lan"
+                  },
+                  "change": "lan"
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "url",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.url"
+                  }
+                },
+                "visible": {
+                  "bind": "profile.value.hasUrl"
+                },
+                "row": true
+              },
+              {
+                "control": "checkbox",
+                "key": "default",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.isDefault"
+                  },
+                  "change": "default",
+                  "locked": {
+                    "bind": "profile.value.isDefault"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "data",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.data"
+                  }
+                },
+                "row": true
+              },
+              {
+                "control": "textbox",
+                "key": "dir",
+                "options": {
+                  "value": {
+                    "bind": "profile.value.dir"
+                  }
+                },
+                "row": true
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "control": "section",
+      "key": "launcher",
+      "options": {
+        "label": "manager.launcher"
+      },
+      "layout": [
+        {
+          "control": "checkbox",
+          "key": "at-start",
+          "options": {
+            "value": {
+              "bind": "atStart"
+            }
+          },
+          "row": true
+        },
+        {
+          "control": "rowbutton",
+          "key": "reset",
+          "options": {
+            "label": "manager.reset",
+            "button": {
+              "key": "reset",
+              "verb": "reset",
+              "title": "manager.resetTitle",
+              "action": "reset"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

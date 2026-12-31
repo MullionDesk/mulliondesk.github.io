@@ -1,0 +1,11 @@
+{
+  "id": "spacer",
+  "writes": false,
+  "label": "mu.control.spacer",
+  "script": true,
+  "why": "the empty room in a card's bar row between what stands at its left and what stands at its right: it takes all the width that is left, so the parts after it are at the row's end",
+  "standalone": true,
+  "barOnly": true,
+  "params": {},
+  "sampleParams": {}
+}

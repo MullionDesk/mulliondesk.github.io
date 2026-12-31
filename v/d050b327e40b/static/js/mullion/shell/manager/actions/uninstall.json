@@ -1,0 +1,16 @@
+{
+  "id": "manager.uninstall",
+  "permissions": [
+    "plugins:install",
+    "window:write"
+  ],
+  "params": {
+    "key": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "key": "nonEmpty"
+  }
+}

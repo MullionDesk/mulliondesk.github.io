@@ -1,0 +1,12 @@
+{
+  "name": "sashlist",
+  "version": "1.0.0",
+  "role": "extension",
+  "deps": [],
+  "api": [
+    "sashlistCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

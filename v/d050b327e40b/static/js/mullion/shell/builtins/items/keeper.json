@@ -1,0 +1,57 @@
+{
+  "id": "keeper",
+  "label": "mu.keeper.item.keeper",
+  "icon": "bookmark-plus",
+  "permissions": [
+    "store:write",
+    "window:write"
+  ],
+  "presets": false,
+  "properties": {
+    "src": {
+      "label": "mu.keeper.prop.keepSrc",
+      "type": "string"
+    },
+    "name": {
+      "label": "mu.keeper.prop.keepName",
+      "type": "string"
+    },
+    "as": {
+      "label": "mu.keeper.prop.keepAs",
+      "type": "string"
+    },
+    "kept": {
+      "label": "mu.keeper.prop.keepKept",
+      "type": "named"
+    },
+    "note": {
+      "label": "mu.keeper.prop.keepNote",
+      "type": "string"
+    },
+    "shown": {
+      "label": "mu.keeper.prop.keepShown",
+      "type": "string"
+    }
+  },
+  "actions": {
+    "save": {
+      "use": "core.keeper.save",
+      "inputs": {
+        "src": "src",
+        "name": "name",
+        "as": "as",
+        "kept": "kept"
+      },
+      "outputs": {
+        "src": "src"
+      }
+    },
+    "cancel": {
+      "use": "core.keeper.cancel",
+      "outputs": {
+        "src": "src"
+      }
+    }
+  },
+  "screen": "keeper"
+}

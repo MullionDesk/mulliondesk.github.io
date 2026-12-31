@@ -1,0 +1,8 @@
+{
+  "id": "core.presetlist.create",
+  "permissions": [
+    "window:write"
+  ],
+  "params": {},
+  "results": {}
+}

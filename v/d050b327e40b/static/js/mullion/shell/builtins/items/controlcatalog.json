@@ -1,0 +1,101 @@
+{
+  "id": "controlcatalog",
+  "label": "mu.item.controlcatalog",
+  "icon": "toggles",
+  "permissions": [
+    "props:read"
+  ],
+  "presets": false,
+  "defaultPreset": "controlcatalog/default.json",
+  "properties": {
+    "search": {
+      "type": "string",
+      "label": "mu.prop.search",
+      "control": "searchbox"
+    },
+    "valueType": {
+      "type": "string",
+      "label": "mu.prop.controlValueType"
+    },
+    "controls": {
+      "type": "list",
+      "source": "core.controls",
+      "each": {
+        "type": "catalog.entry"
+      },
+      "label": "mu.item.controlcatalog",
+      "readonly": true
+    },
+    "sampleString": {
+      "type": "string",
+      "label": "mu.sample.string"
+    },
+    "sampleNumber": {
+      "type": "number",
+      "label": "mu.sample.number",
+      "min": 0,
+      "max": 100
+    },
+    "samplePercent": {
+      "type": "percent",
+      "label": "mu.sample.percent"
+    },
+    "sampleBoolean": {
+      "type": "boolean",
+      "label": "mu.sample.boolean"
+    },
+    "sampleEnum": {
+      "type": "enum",
+      "label": "mu.sample.enum",
+      "options": [
+        {
+          "value": "alpha",
+          "label": "alpha",
+          "icon": "circle"
+        },
+        {
+          "value": "beta",
+          "label": "beta",
+          "icon": "square"
+        },
+        {
+          "value": "gamma",
+          "label": "gamma",
+          "icon": "triangle"
+        }
+      ]
+    },
+    "sampleVector": {
+      "type": "vector",
+      "label": "mu.sample.vector",
+      "axes": [
+        "X",
+        "Y",
+        "Z"
+      ],
+      "step": 0.1
+    },
+    "sampleList": {
+      "type": "list",
+      "label": "mu.sample.list",
+      "each": {
+        "type": "string"
+      }
+    },
+    "sampleGroups": {
+      "type": "groupset",
+      "label": "mu.sample.groups",
+      "of": "string"
+    },
+    "sampleRef": {
+      "type": "ref",
+      "label": "mu.sample.ref",
+      "readonly": true
+    },
+    "sampleNamed": {
+      "type": "named",
+      "label": "mu.sample.named"
+    }
+  },
+  "screen": "core.controlcatalog"
+}

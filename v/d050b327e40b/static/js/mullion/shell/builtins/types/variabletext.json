@@ -1,0 +1,20 @@
+{
+  "id": "variabletext",
+  "label": "mu.control.variabletext",
+  "icon": "braces-asterisk",
+  "port": false,
+  "storable": false,
+  "listed": false,
+  "fields": {
+    "text": {
+      "type": "string"
+    },
+    "embeds": {
+      "type": "list",
+      "each": {
+        "type": "data"
+      }
+    }
+  },
+  "defaultControl": "variabletext"
+}

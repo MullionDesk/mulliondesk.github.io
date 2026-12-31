@@ -1,0 +1,35 @@
+{
+  "name": "hotkeys",
+  "version": "7.0.0",
+  "role": "app",
+  "deps": [
+    "items",
+    "layout",
+    "apps",
+    "bays",
+    "registry",
+    "operations"
+  ],
+  "api": [
+    "hotkeysGrants",
+    "hotkeyActions",
+    "stashedNode",
+    "hotkeyCombo",
+    "outerAppFrame",
+    "outerAppFrames",
+    "appFramesAround",
+    "appFramesIn",
+    "resolveHotkeyAddress",
+    "coerceHotkeys"
+  ],
+  "writes": [
+  ],
+  "events": [
+    "change"
+  ],
+  "slots": [
+    "order",
+    "screenActions"
+  ],
+  "fills": []
+}

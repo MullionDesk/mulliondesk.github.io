@@ -1,0 +1,10 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "preview",
+    "values": {
+      "views": {}
+    }
+  }
+}

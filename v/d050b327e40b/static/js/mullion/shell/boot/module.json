@@ -1,0 +1,43 @@
+{
+  "name": "boot",
+  "version": "4.1.0",
+  "role": "boot",
+  "deps": [
+    "render",
+    "server",
+    "registry",
+    "layout",
+    "mount",
+    "items",
+    "apps",
+    "bays",
+    "ports",
+    "shares",
+    "hotkeys",
+    "operations",
+    "grants",
+    "library",
+    "permissions",
+    "build",
+    "manager",
+    "values",
+    "env"
+  ],
+  "api": [
+    "init",
+    "openAlone",
+    "resetLayout",
+    "startupProblems",
+    "profileProblems",
+    "contractProblems",
+    "serverProblems"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": [
+    "items.actionHost",
+    "apps.ready",
+    "apps.coerceHotkeys",
+    "server.otherData"
+  ]
+}

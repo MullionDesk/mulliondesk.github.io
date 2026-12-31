@@ -1,0 +1,23 @@
+{
+  "id": "offeredblock",
+  "writes": true,
+  "label": "mu.control.offeredblock",
+  "extends": "nodes",
+  "script": true,
+  "standalone": true,
+  "why": "The fields of a block an item connected to the one holding it offers (api.apps.blocks), filled in for a run of it: which fields there are, and what may be picked in them, is what the item offers when it is drawn",
+  "params": {
+    "app": {
+      "type": "string"
+    },
+    "block": {
+      "type": "string"
+    },
+    "made": {
+      "type": "data"
+    },
+    "port": {
+      "type": "data"
+    }
+  }
+}

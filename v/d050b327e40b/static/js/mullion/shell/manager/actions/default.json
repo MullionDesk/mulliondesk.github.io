@@ -1,0 +1,16 @@
+{
+  "id": "manager.default",
+  "concurrency": "queue",
+  "permissions": [
+    "profiles:manage"
+  ],
+  "params": {
+    "id": {
+      "type": "string"
+    }
+  },
+  "results": {},
+  "requires": {
+    "id": "nonEmpty"
+  }
+}

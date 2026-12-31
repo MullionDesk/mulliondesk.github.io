@@ -1,0 +1,16 @@
+{
+  "id": "runresults",
+  "writes": false,
+  "label": "mu.runs.control.runresults",
+  "extends": "nodes",
+  "script": true,
+  "why": "a run history entry shown as only what the run made",
+  "params": {
+    "port": {
+      "type": "data"
+    },
+    "grow": {
+      "type": "boolean"
+    }
+  }
+}

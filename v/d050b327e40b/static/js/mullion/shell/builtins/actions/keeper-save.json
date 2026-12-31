@@ -1,0 +1,11 @@
+{
+  "id": "core.keeper.save",
+  "permissions": ["store:write", "window:write"],
+  "params": {
+    "src": { "type": "string" },
+    "name": { "type": "string" },
+    "as": { "type": "string" },
+    "kept": { "type": "named" }
+  },
+  "results": { "src": { "type": "string" } }
+}

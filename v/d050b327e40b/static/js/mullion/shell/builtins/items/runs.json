@@ -1,0 +1,226 @@
+{
+  "id": "runs",
+  "label": "mu.runs.item",
+  "icon": "clock-history",
+  "standalone": true,
+  "permissions": [
+    "store:read",
+    "store:write",
+    "comfyrun:results",
+    "app:write",
+    "tasks:read",
+    "tasks:write"
+  ],
+  "presets": false,
+  "properties": {
+    "off": {
+      "label": "mu.runs.value.historyOff",
+      "type": "boolean",
+      "source": "core.runs.off",
+      "readonly": true
+    },
+    "picked": {
+      "label": "mu.runs.prop.historyPicked",
+      "type": "string"
+    }
+  },
+  "derived": {
+    "results": {
+      "label": "mu.runs.prop.historyEntries",
+      "type": "list",
+      "each": {
+        "type": "core.runentry"
+      },
+      "view": {
+        "list": "runs",
+        "size": 100
+      },
+      "from": {
+        "script": "core.runs.results"
+      }
+    },
+    "hasPicked": {
+      "label": "mu.runs.prop.historyPicked",
+      "type": "boolean",
+      "from": {
+        "script": "core.runs.hasPicked"
+      }
+    },
+    "pickedRunning": {
+      "label": "mu.runs.prop.historyPicked",
+      "type": "boolean",
+      "from": {
+        "script": "core.runs.pickedRunning"
+      }
+    },
+    "pickedEnded": {
+      "label": "mu.runs.prop.historyPicked",
+      "type": "boolean",
+      "from": {
+        "script": "core.runs.pickedEnded"
+      }
+    },
+    "pickedLine": {
+      "label": "mu.runs.prop.historyPicked",
+      "type": "string",
+      "from": {
+        "script": "core.runs.pickedLine"
+      }
+    },
+    "pickedValue": {
+      "label": "mu.field.value",
+      "type": "portvalue",
+      "from": {
+        "script": "core.runs.pickedValue"
+      }
+    },
+    "pickedPreview": {
+      "label": "mu.field.value",
+      "type": "portvalue",
+      "from": {
+        "script": "core.runs.pickedPreview"
+      }
+    }
+  },
+  "actions": {
+    "remove": {
+      "use": "core.runs.remove",
+      "inputs": {
+        "id": "picked"
+      }
+    },
+    "cancel": {
+      "use": "core.runs.cancel",
+      "inputs": {
+        "id": "picked"
+      }
+    },
+    "clear": {
+      "use": "core.runs.clear"
+    },
+    "enable": {
+      "use": "core.runs.enable"
+    },
+    "unpick": {
+      "use": "set",
+      "with": {
+        "picked": ""
+      }
+    }
+  },
+  "layout": [
+    {
+      "control": "list",
+      "key": "runs",
+      "options": {
+        "label": "mu.runs.section.history",
+        "count": true,
+        "of": {
+          "bind": "results"
+        },
+        "search": true,
+        "display": true,
+        "filters": [
+          {
+            "field": "state",
+            "label": "mu.runs.field.state",
+            "icon": "activity"
+          },
+          {
+            "field": "app",
+            "label": "mu.runs.prop.historyApp",
+            "icon": "collection"
+          }
+        ]
+      },
+      "slots": {
+        "tools": [
+          {
+            "key": "off",
+            "verb": "enable",
+            "title": "mu.runs.value.historyOff",
+            "visible": {
+              "bind": "off"
+            },
+            "action": "enable"
+          },
+          {
+            "key": "cancel",
+            "verb": "cancel",
+            "visible": {
+              "bind": "pickedRunning"
+            },
+            "action": "cancel"
+          },
+          {
+            "key": "remove",
+            "verb": "delete",
+            "title": "mu.runs.action.deleteRun",
+            "visible": {
+              "bind": "pickedEnded"
+            },
+            "action": "remove"
+          },
+          {
+            "key": "clear",
+            "verb": "clear",
+            "title": "mu.runs.action.clearHistory",
+            "action": "clear"
+          }
+        ],
+        "bars": [
+          [
+            {
+              "control": "card",
+              "key": "picked",
+              "visible": {
+                "bind": "hasPicked"
+              },
+              "options": {
+                "side": true,
+                "port": {
+                  "bind": "pickedValue"
+                },
+                "discard": "unpick"
+              },
+              "layout": [
+                {
+                  "control": "readout",
+                  "key": "info",
+                  "options": {
+                    "text": {
+                      "bind": "pickedLine"
+                    },
+                    "title": {
+                      "bind": "pickedLine"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        ]
+      },
+      "layout": [
+        {
+          "control": "picker",
+          "key": "list",
+          "options": {
+            "entries": {
+              "bind": "results"
+            },
+            "selected": {
+              "bind": "picked"
+            },
+            "value": {
+              "bind": "picked"
+            },
+            "bare": true,
+            "pictures": true,
+            "toggle": true
+          }
+        }
+      ]
+    }
+  ]
+}

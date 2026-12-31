@@ -1,0 +1,109 @@
+{
+  "id": "manager",
+  "name": "Manager",
+  "version": "1.0.0",
+  "description": "The Mullion launcher's own screens: the profiles, opened and stopped from here alone, and the plugins, got and removed.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "permissions": [
+    "profiles:manage",
+    "window:write",
+    "layout:write",
+    "clipboard:write",
+    "plugins:install"
+  ],
+  "types": [
+    "profiledata.json",
+    "profile.json",
+    "plugin.json",
+    "pluginrow.json",
+    "repository.json"
+  ],
+  "items": [
+    "profiles.json",
+    "create.json",
+    "icon.json",
+    "plugins.json",
+    "addrepository.json",
+    "fromzip.json",
+    "plugin.json"
+  ],
+  "sources": [
+    "profiles.json"
+  ],
+  "actions": [
+    "create.json",
+    "open.json",
+    "toggle.json",
+    "copy.json",
+    "shown.json",
+    "noicon.json",
+    "port.json",
+    "lan.json",
+    "default.json",
+    "rename.json",
+    "remove.json",
+    "folder.json",
+    "reset.json",
+    "get.json",
+    "recommended.json",
+    "updates.json",
+    "check.json",
+    "uninstall.json",
+    "fromzip.json",
+    "addrepository.json",
+    "droprepository.json"
+  ],
+  "apps": [
+    "profiles.json",
+    "plugins.json"
+  ],
+  "scripts": [
+    "profiles.js",
+    "plugins.js"
+  ],
+  "provides": {
+    "itemTypes": [
+      "manager.profiles",
+      "manager.create",
+      "manager.icon",
+      "manager.plugins",
+      "manager.addrepository",
+      "manager.fromzip",
+      "manager.plugin"
+    ],
+    "valueTypes": [
+      "manager.profileData",
+      "manager.profile",
+      "manager.plugin",
+      "manager.pluginRow",
+      "manager.repository"
+    ],
+    "sources": [
+      "manager.profiles"
+    ],
+    "actions": [
+      "manager.create",
+      "manager.open",
+      "manager.toggle",
+      "manager.copy",
+      "manager.shown",
+      "manager.noicon",
+      "manager.port",
+      "manager.lan",
+      "manager.default",
+      "manager.rename",
+      "manager.remove",
+      "manager.folder",
+      "manager.reset",
+      "manager.get",
+      "manager.recommended",
+      "manager.updates",
+      "manager.check",
+      "manager.uninstall",
+      "manager.fromzip",
+      "manager.addrepository",
+      "manager.droprepository"
+    ]
+  }
+}

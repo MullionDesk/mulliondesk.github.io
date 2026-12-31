@@ -1,0 +1,37 @@
+{
+  "id": "fieldcard",
+  "writes": true,
+  "label": "mu.control.fieldcard",
+  "extends": "nodes",
+  "script": true,
+  "why": "A value on a card of its own, edited by the control its spec names, where that is known only when it is drawn (the property a chain's block sets, the elements it adds): the control's own card where it draws one, else a card with the control in it",
+  "params": {
+    "spec": {
+      "type": "data"
+    },
+    "title": {
+      "type": "label"
+    },
+    "port": {
+      "type": "data"
+    },
+    "chosen": {
+      "type": "boolean"
+    },
+    "row": {
+      "type": "boolean"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "tools": {
+      "type": "data"
+    },
+    "sink": {
+      "type": "data"
+    },
+    "onDiscard": {
+      "type": "data"
+    }
+  }
+}

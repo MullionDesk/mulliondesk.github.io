@@ -1,0 +1,39 @@
+{
+  "name": "properties",
+  "version": "2.6.0",
+  "role": "data",
+  "deps": [
+    "carry",
+    "server",
+    "registry",
+    "items",
+    "ports",
+    "i18n",
+    "media",
+    "library",
+    "values"
+  ],
+  "api": [
+    "moveEntry",
+    "candidatesFor",
+    "registerSuggestions",
+    "registerPresetSource",
+    "hasPresetSource",
+    "storable",
+    "groupingOf",
+    "groupOf",
+    "groupsIn",
+    "groupsOf",
+    "tagsIn",
+    "describeImage",
+    "formatBytes",
+    "blobToDataUrl",
+    "formatAxis",
+    "coerceImageList",
+    "imageSrcsOf",
+    "optionsOf"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

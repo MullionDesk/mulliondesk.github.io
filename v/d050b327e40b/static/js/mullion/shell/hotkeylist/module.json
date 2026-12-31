@@ -1,0 +1,12 @@
+{
+  "name": "hotkeylist",
+  "version": "1.0.0",
+  "role": "extension",
+  "deps": [],
+  "api": [
+    "hotkeylistCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

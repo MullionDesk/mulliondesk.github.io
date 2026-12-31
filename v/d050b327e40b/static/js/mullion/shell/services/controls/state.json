@@ -1,0 +1,6 @@
+{
+  "id": "services.state",
+  "writes": false,
+  "extends": "livestatus",
+  "label": "services.control.state"
+}

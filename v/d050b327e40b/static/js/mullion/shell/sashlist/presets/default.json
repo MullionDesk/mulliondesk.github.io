@@ -1,0 +1,11 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "bays.sashlist",
+    "values": {
+      "mode": "choose",
+      "align": "start"
+    }
+  }
+}

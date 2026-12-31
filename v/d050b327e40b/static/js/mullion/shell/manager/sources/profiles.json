@@ -1,0 +1,8 @@
+{
+  "id": "manager.profiles",
+  "label": "manager.profiles",
+  "type": "list",
+  "each": { "type": "manager.profile" },
+  "permissions": ["profiles:manage"],
+  "script": "manager.profiles"
+}

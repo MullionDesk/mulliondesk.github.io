@@ -1,0 +1,11 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "dashboard",
+    "values": {
+      "view": "grid",
+      "mode": "choose"
+    }
+  }
+}

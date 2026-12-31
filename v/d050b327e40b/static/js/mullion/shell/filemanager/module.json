@@ -1,0 +1,16 @@
+{
+  "name": "filemanager",
+  "version": "1.0.0",
+  "role": "extension",
+  "deps": [
+    "i18n",
+    "render",
+    "mount"
+  ],
+  "api": [
+    "filemanagerCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}

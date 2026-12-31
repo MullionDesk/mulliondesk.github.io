@@ -1,0 +1,18 @@
+{
+  "id": "about.game",
+  "label": "about.item.game",
+  "icon": "columns-gap",
+  "fillsWindow": true,
+  "permissions": [],
+  "presets": false,
+  "properties": {},
+  "layout": [
+    {
+      "control": "about.puzzle",
+      "key": "puzzle",
+      "options": {
+        "grow": true
+      }
+    }
+  ]
+}

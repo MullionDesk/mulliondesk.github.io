@@ -1,0 +1,11 @@
+{
+  "id": "manager.updates",
+  "permissions": [
+    "plugins:install"
+  ],
+  "params": {},
+  "results": {},
+  "requires": {},
+  "concurrency": "ignore",
+  "cancellable": true
+}

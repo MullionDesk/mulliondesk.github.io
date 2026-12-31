@@ -1,0 +1,7 @@
+{
+  "id": "manager.create",
+  "permissions": ["profiles:manage", "window:write"],
+  "params": { "name": { "type": "string" }, "dir": { "type": "filepath" } },
+  "results": { "name": { "type": "string" }, "dir": { "type": "filepath" } },
+  "requires": { "name": "nonEmpty" }
+}

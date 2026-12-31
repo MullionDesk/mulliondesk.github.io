@@ -1,0 +1,69 @@
+{
+  "id": "apps",
+  "name": "Apps",
+  "version": "1.0.0",
+  "description": "Lists and edits apps -- the built-in ones (by override) and your own. The apps themselves are the shell's; these only set them, through apps:read / apps:write.",
+  "api": "1.0",
+  "translations": "i18n.json",
+  "types": [
+    "entry.json"
+  ],
+  "actions": [
+    "say.json",
+    "remove.json",
+    "keep.json",
+    "place.json",
+    "edit.json",
+    "reset.json",
+    "excludehistory.json",
+    "adddropped.json"
+  ],
+  "controls": [],
+  "items": [
+    "list.json",
+    "editor.json"
+  ],
+  "sources": [
+    "builtin.json",
+    "list.json",
+    "own.json"
+  ],
+  "apps": [
+    "list.json",
+    "editor.json"
+  ],
+  "scripts": [
+    "scripts.js"
+  ],
+  "permissions": [
+    "apps:read",
+    "apps:write",
+    "layout:place"
+  ],
+  "provides": {
+    "itemTypes": [
+      "apps.list",
+      "apps.editor"
+    ],
+    "valueTypes": [
+      "apps.app"
+    ],
+    "controls": [],
+    "actions": [
+      "apps.say",
+      "apps.remove",
+      "apps.keep",
+      "apps.place",
+      "apps.edit",
+      "apps.reset",
+      "apps.excludehistory",
+      "apps.adddropped"
+    ],
+    "permissions": [],
+    "sources": [
+      "apps.builtin",
+      "apps.list",
+      "apps.own"
+    ]
+  }
+}

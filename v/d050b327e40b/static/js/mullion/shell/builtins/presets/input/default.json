@@ -1,0 +1,21 @@
+{
+  "type": "itempreset",
+  "name": "Default",
+  "value": {
+    "item": "input",
+    "values": {
+      "count": 3,
+      "ratio": 0.5,
+      "share": 0.25,
+      "position": [
+        0,
+        1,
+        0
+      ],
+      "enabled": true,
+      "mode": "alpha",
+      "tint": "#5b9dff",
+      "sketch": []
+    }
+  }
+}

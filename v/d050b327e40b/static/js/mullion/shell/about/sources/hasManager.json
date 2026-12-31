@@ -1,0 +1,10 @@
+{
+  "id": "about.hasManager",
+  "label": "mu.profile.manager",
+  "type": "boolean",
+  "permissions": [
+    "about:read",
+    "app:control"
+  ],
+  "script": "about.hasManager"
+}

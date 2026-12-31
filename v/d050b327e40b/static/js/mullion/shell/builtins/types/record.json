@@ -1,0 +1,37 @@
+{
+  "id": "core.record",
+  "label": "mu.runs.vtype.historyentry",
+  "icon": "clock-history",
+  "port": "core.record",
+  "storable": false,
+  "presetNew": false,
+  "fields": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "data"
+    }
+  },
+  "portAccepts": [],
+  "sample": {
+    "default": {
+      "id": "h0",
+      "name": "run",
+      "value": {
+        "app": "",
+        "at": ""
+      }
+    }
+  },
+  "defaultControl": "runrecord",
+  "preview": {
+    "control": "runrecord",
+    "options": {
+      "grow": false
+    }
+  }
+}

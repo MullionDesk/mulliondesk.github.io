@@ -1,0 +1,17 @@
+{
+  "name": "tutorial",
+  "version": "1.0.0",
+  "role": "extension",
+  "deps": [
+    "i18n",
+    "manager",
+    "registry",
+    "render"
+  ],
+  "api": [
+    "tutorialCore"
+  ],
+  "events": [],
+  "slots": [],
+  "fills": []
+}
